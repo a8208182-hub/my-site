@@ -3,143 +3,330 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
   <title>KICKS LAB — Магазин кроссовок</title>
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f0f11;
+      color: #f4f4f5;
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .header {
+      position: sticky; top: 0; background: #141418;
+      border-bottom: 1px solid #26262d; z-index: 100;
+    }
+    .header-inner {
+      display: flex; justify-content: space-between; align-items: center; height: 70px;
+    }
+    .logo { font-size: 22px; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #ff4d00; }
+
+    .cart-toggle {
+      background: #ff4d00; color: #fff; border: none;
+      padding: 10px 18px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .cart-toggle:hover { background: #e04400; }
+
+    .hero { padding: 56px 0 28px; text-align: center; }
+    .hero h1 { font-size: clamp(32px, 6vw, 48px); margin-bottom: 8px; }
+    .hero h1 span { color: #ff4d00; }
+    .hero p { color: #a1a1aa; }
+
+    .catalog { padding: 24px 0 70px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: #18181c; border: 1px solid #26262d; border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .card-body h3 { font-size: 18px; margin-bottom: 6px; }
+    .price { font-size: 19px; font-weight: 700; color: #ff4d00; margin-bottom: 14px; }
+
+    .add-to-cart {
+      margin-top: auto; width: 100%; background: #27272e; color: #fff; border: none;
+      padding: 11px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .add-to-cart:hover { background: #ff4d00; }
+    .add-to-cart.added { background: #1f8a4c; }
+
+    .cart-modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      justify-content: flex-end; z-index: 1000;
+    }
+    .cart-modal.open { display: flex; }
+    .cart-content {
+      background: #18181c; width: 360px; max-width: 100%; height: 100%;
+      padding: 24px; display: flex; flex-direction: column; border-left: 1px solid #26262d;
+    }
+    .cart-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; border-bottom: 1px solid #26262d;
+    }
+    .cart-close { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+    #cart-items { list-style: none; margin: 16px 0; flex: 1; overflow-y: auto; }
+    .cart-empty { color: #71717a; text-align: center; padding: 40px 0; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid #26262d; gap: 8px;
+    }
+    .cart-item-actions { display: flex; align-items: center; gap: 6px; }
+    .qty-btn, .cart-remove {
+      background: #2b2b33; color: #fff; border: none; width: 28px; height: 28px;
+      border-radius: 6px; cursor: pointer;
+    }
+    .qty-btn:hover { background: #ff4d00; }
+    .cart-remove:hover { background: #c93333; }
+    .cart-footer { border-top: 1px solid #26262d; padding-top: 16px; }
+    .cart-total-row { font-size: 18px; margin-bottom: 12px; }
+    .btn-primary {
+      width: 100%; background: #ff4d00; color: #fff; border: none;
+      padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 8px;
+    }
+    .cart-clear {
+      width: 100%; background: #27272e; color: #fff; border: none;
+      padding: 12px; border-radius: 8px; cursor: pointer;
+    }
+    .footer { text-align: center; padding: 24px 0; border-top: 1px solid #26262d; color: #71717a; }
+  </style>
 </head>
 <body>
   <header class="header">
-    <div class="container nav">
-      <a href="#" class="logo">KICKS<span>LAB</span></a>
-      <nav class="menu">
-        <a href="#catalog">Каталог</a>
-        <a href="#features">Преимущества</a>
-        <a href="#contact">Контакты</a>
-      </nav>
+    <div class="container header-inner">
+      <a href="#" class="logo">KICKS <span>LAB</span></a>
+      <button type="button" class="cart-toggle" id="cart-toggle">
+        Корзина (<span id="cart-count">0</span>)
+      </button>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="badge">Новая коллекция 2026</span>
-          <h1>Твой стиль начинается с <span>правильной пары</span></h1>
-          <p>
-            Оригинальные силуэты, лимитированные релизы и комфорт на каждый день.
-            Выбирай модель под свой ритм города.
-          </p>
-          <div class="hero-actions">
-            <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
-            <a href="#features" class="btn btn-ghost">Почему мы</a>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="glow"></div>
-          <div class="hero-card">
-            <div class="hero-tag">DROP #04</div>
-            <img
-              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
-              alt="Красные спортивные кроссовки"
-            />
-            <div class="hero-card-info">
-              <strong>Air Runner Pro</strong>
-              <span>$149</span>
-            </div>
-          </div>
-        </div>
+      <div class="container">
+        <h1>Твой шаг. <span>Твой стиль.</span></h1>
+        <p>Оригинальные кроссовки мировых брендов с быстрой доставкой.</p>
       </div>
     </section>
 
-    <section id="catalog" class="catalog">
+    <section class="catalog">
       <div class="container">
-        <div class="section-head">
-          <h2>Популярные модели</h2>
-          <p>Отобранные бестселлеры этого сезона</p>
-        </div>
-
         <div class="grid">
-          <article class="product-card">
-            <div class="product-img">
-              <img
-                src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80"
-                alt="Кроссовки Street Classic"
-              />
-            </div>
-            <div class="product-body">
-              <span class="category">Lifestyle</span>
-              <h3>Street Classic</h3>
-              <p>Универсальная пара на мягкой амортизирующей подошве.</p>
-              <div class="product-footer">
-                <span class="price">$119</span>
-                <button class="btn-small">В корзину</button>
-              </div>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Nike Air Max Red" />
+            <div class="card-body">
+              <h3>Nike Air Max Red</h3>
+              <p class="price">12 900 ₽</p>
+              <button type="button" class="add-to-cart" data-name="Nike Air Max Red" data-price="12900">В корзину</button>
             </div>
           </article>
 
-          <article class="product-card">
-            <div class="product-img">
-              <img
-                src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=80"
-                alt="Кроссовки Urban Pulse"
-              />
-            </div>
-            <div class="product-body">
-              <span class="category">Running</span>
-              <h3>Urban Pulse</h3>
-              <p>Лёгкий дышащий верх и отличное сцепление с асфальтом.</p>
-              <div class="product-footer">
-                <span class="price">$135</span>
-                <button class="btn-small">В корзину</button>
-              </div>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&q=80" alt="Nike Air Force 1" />
+            <div class="card-body">
+              <h3>Nike Air Force 1</h3>
+              <p class="price">11 500 ₽</p>
+              <button type="button" class="add-to-cart" data-name="Nike Air Force 1" data-price="11500">В корзину</button>
             </div>
           </article>
 
-          <article class="product-card">
-            <div class="product-img">
-              <img
-                src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=80"
-                alt="Кроссовки Retro Wave"
-              />
-            </div>
-            <div class="product-body">
-              <span class="category">Limited</span>
-              <h3>Retro Wave</h3>
-              <p>Яркий винтажный силуэт с премиальной замшей и кожей.</p>
-              <div class="product-footer">
-                <span class="price">$169</span>
-                <button class="btn-small">В корзину</button>
-              </div>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=80" alt="Air Jordan Low" />
+            <div class="card-body">
+              <h3>Air Jordan Low</h3>
+              <p class="price">14 200 ₽</p>
+              <button type="button" class="add-to-cart" data-name="Air Jordan Low" data-price="14200">В корзину</button>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
 
-    <section id="features" class="features">
-      <div class="container">
-        <div class="features-grid">
-          <div class="feature-item">
-            <h3>100% оригинал</h3>
-            <p>Каждая пара проходит проверку перед отправкой покупателю.</p>
-          </div>
-          <div class="feature-item">
-            <h3>Быстрая доставка</h3>
-            <p>Отправляем заказы в день оформления с отслеживанием.</p>
-          </div>
-          <div class="feature-item">
-            <h3>Обмен 14 дней</h3>
-            <p>Если размер не подошёл — быстро обменяем без лишних вопросов.</p>
-          </div>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&q=80" alt="New Balance 550" />
+            <div class="card-body">
+              <h3>New Balance 550</h3>
+              <p class="price">13 400 ₽</p>
+              <button type="button" class="add-to-cart" data-name="New Balance 550" data-price="13400">В корзину</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&q=80" alt="Puma RS-X" />
+            <div class="card-body">
+              <h3>Puma RS-X</h3>
+              <p class="price">10 900 ₽</p>
+              <button type="button" class="add-to-cart" data-name="Puma RS-X" data-price="10900">В корзину</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&q=80" alt="Adidas Forum Low" />
+            <div class="card-body">
+              <h3>Adidas Forum Low</h3>
+              <p class="price">11 800 ₽</p>
+              <button type="button" class="add-to-cart" data-name="Adidas Forum Low" data-price="11800">В корзину</button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer id="contact" class="footer">
-    <div class="container footer-inner">
-      <p>© 2026 KICKS LAB. Учебный проект на HTML & CSS.</p>
-      <a href="#">Наверх ↑</a>
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 KICKS LAB</p>
     </div>
   </footer>
+
+  <div class="cart-modal" id="cart-modal">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h2>Корзина</h2>
+        <button type="button" class="cart-close" id="cart-close">✕</button>
+      </div>
+      <ul id="cart-items">
+        <li class="cart-empty">Корзина пуста</li>
+      </ul>
+      <div class="cart-footer">
+        <p class="cart-total-row">Итого: <strong id="cart-total">0</strong> ₽</p>
+        <button type="button" class="btn-primary" id="checkout-btn">Оформить заказ</button>
+        <button type="button" class="cart-clear" id="cart-clear">Очистить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var cart = [];
+
+      function getModal() { return document.getElementById('cart-modal'); }
+
+      function openCart() {
+        var modal = getModal();
+        if (modal) modal.classList.add('open');
+      }
+
+      function closeCart() {
+        var modal = getModal();
+        if (modal) modal.classList.remove('open');
+      }
+
+      function renderCart() {
+        var list = document.getElementById('cart-items');
+        var countEl = document.getElementById('cart-count');
+        var totalEl = document.getElementById('cart-total');
+        if (!list || !countEl || !totalEl) return;
+
+        var total = 0;
+        var count = 0;
+        var html = '';
+
+        if (cart.length === 0) {
+          html = '<li class="cart-empty">Корзина пуста</li>';
+        } else {
+          for (var i = 0; i < cart.length; i++) {
+            var item = cart[i];
+            total += item.price * item.qty;
+            count += item.qty;
+            html +=
+              '<li class="cart-item">' +
+                '<div>' +
+                  '<div class="cart-item-name">' + item.name + '</div>' +
+                  '<small>' + item.price.toLocaleString('ru-RU') + ' ₽</small>' +
+                '</div>' +
+                '<div class="cart-item-actions">' +
+                  '<button type="button" class="qty-btn" data-action="dec" data-index="' + i + '">−</button>' +
+                  '<span>' + item.qty + '</span>' +
+                  '<button type="button" class="qty-btn" data-action="inc" data-index="' + i + '">+</button>' +
+                  '<button type="button" class="cart-remove" data-action="del" data-index="' + i + '">✕</button>' +
+                '</div>' +
+              '</li>';
+          }
+        }
+
+        list.innerHTML = html;
+        countEl.textContent = String(count);
+        totalEl.textContent = total.toLocaleString('ru-RU');
+      }
+
+      function addToCart(name, price, btn) {
+        var found = null;
+        for (var i = 0; i < cart.length; i++) {
+          if (cart[i].name === name) { found = cart[i]; break; }
+        }
+        if (found) { found.qty += 1; }
+        else { cart.push({ name: name, price: Number(price), qty: 1 }); }
+
+        renderCart();
+
+        if (btn) {
+          btn.textContent = 'Добавлено ✓';
+          btn.classList.add('added');
+          setTimeout(function () {
+            btn.textContent = 'В корзину';
+            btn.classList.remove('added');
+          }, 600);
+        }
+      }
+
+      window.openCart = openCart;
+      window.closeCart = closeCart;
+      window.addToCart = addToCart;
+
+      document.addEventListener('click', function (e) {
+        var target = e.target;
+
+        if (target.closest('#cart-toggle')) {
+          openCart();
+          return;
+        }
+        if (target.closest('#cart-close') || target.id === 'cart-modal') {
+          closeCart();
+          return;
+        }
+        if (target.closest('#cart-clear')) {
+          cart = [];
+          renderCart();
+          return;
+        }
+        if (target.closest('#checkout-btn')) {
+          if (cart.length === 0) {
+            alert('Сначала добавьте кроссовки в корзину!');
+            return;
+          }
+          alert('Заказ оформлен! Итого: ' + document.getElementById('cart-total').textContent + ' ₽');
+          cart = [];
+          renderCart();
+          closeCart();
+          return;
+        }
+
+        var addBtn = target.closest('.add-to-cart');
+        if (addBtn) {
+          addToCart(addBtn.getAttribute('data-name'), addBtn.getAttribute('data-price'), addBtn);
+          return;
+        }
+
+        var actionBtn = target.closest('[data-action]');
+        if (actionBtn) {
+          var idx = Number(actionBtn.getAttribute('data-index'));
+          var action = actionBtn.getAttribute('data-action');
+          if (!cart[idx]) return;
+
+          if (action === 'inc') cart[idx].qty += 1;
+          else if (action === 'dec') {
+            cart[idx].qty -= 1;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+          } else if (action === 'del') {
+            cart.splice(idx, 1);
+          }
+          renderCart();
+        }
+      });
+
+      renderCart();
+    })();
+  </script>
 </body>
 </html>
