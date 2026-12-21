@@ -1,489 +1,455 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VÉLORA MOTORS — Автосалон</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--orange:#ff4d00;--black:#111;--bg:#f5f5f2;--muted:#777}
-body{font-family:Manrope,sans-serif;background:var(--bg);color:var(--black)}
-button,a{font-family:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.container{width:min(1180px,calc(100% - 36px));margin:auto}
-
-/* HEADER */
-header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(15px);border-bottom:1px solid #eee}
-.navbar{height:75px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
-.logo span{color:var(--orange)}
-nav{display:flex;gap:30px}
-nav a{font-size:13px;font-weight:700;color:#777}
-nav a:hover{color:var(--orange)}
-.cart-button{border:0;border-radius:10px;background:#111;color:white;padding:13px 18px;font-weight:800}
-.cart-button b{background:var(--orange);padding:4px 8px;border-radius:6px;margin-left:8px}
-
-/* HERO */
-.hero{background:linear-gradient(120deg,#f7f7f3,#e9e9e4);overflow:hidden}
-.hero-inner{min-height:490px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
-.eyebrow{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:15px}
-.hero h1{font-size:clamp(45px,6vw,76px);line-height:1;letter-spacing:-4px}
-.hero h1 span{color:var(--orange)}
-.hero p.description{margin:24px 0;color:#777;max-width:430px;line-height:1.8}
-.hero-link{display:inline-block;padding:16px 22px;border-radius:9px;background:#111;color:white;font-size:13px;font-weight:800}
-.hero-link:hover{background:var(--orange)}
-.hero-image{height:380px;border-radius:20px;overflow:hidden}
-.hero-image img{width:100%;height:100%;object-fit:cover}
-
-/* CATALOG */
-.catalog{padding:75px 0}
-.heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:30px}
-.heading h2{font-size:clamp(28px,4vw,43px);letter-spacing:-2px}
-.counter{color:#777;font-size:13px}
-.counter strong{color:#111;font-size:22px}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
-.filter{border:1px solid #ddd;background:white;padding:10px 17px;border-radius:8px;font-size:12px;font-weight:800}
-.filter.active,.filter:hover{background:#111;color:white;border-color:#111}
-.search{width:100%;max-width:300px;border:1px solid #ddd;background:white;border-radius:9px;padding:13px;font-family:inherit;outline:none;margin-bottom:20px}
-.search:focus{border-color:var(--orange)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:white;border:1px solid #e8e8e4;border-radius:14px;overflow:hidden;transition:.25s}
-.card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #00000012}
-.car-image{height:235px;background:#e9e9e5;position:relative;overflow:hidden}
-.car-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
-.card:hover img{transform:scale(1.05)}
-.tag{position:absolute;top:13px;left:13px;background:white;padding:7px 10px;border-radius:6px;font-size:10px;font-weight:800}
-.card-body{padding:17px}
-.brand{font-size:10px;color:#999;font-weight:800;letter-spacing:1px}
-.card h3{font-size:20px;margin:5px 0 16px}
-.card-bottom{display:flex;align-items:center;justify-content:space-between}
-.price{font-size:11px;color:#888}
-.price strong{display:block;color:#111;font-size:16px}
-.add{width:43px;height:43px;border:0;border-radius:9px;background:#111;color:white;font-size:23px}
-.add:hover{background:var(--orange)}
-
-/* BENEFITS */
-.benefits{background:white;border-top:1px solid #eee;border-bottom:1px solid #eee}
-.benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:35px 0}
-.benefit{text-align:center;border-right:1px solid #eee}
-.benefit:last-child{border:0}
-.benefit strong{font-size:23px;display:block}
-.benefit span{font-size:11px;color:#888}
-
-/* FOOTER */
-footer{background:#111;color:white;padding:35px 0}
-.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
-footer p{font-size:11px;color:#999}
-
-/* CART */
-.overlay{position:fixed;inset:0;z-index:50;background:#0008;visibility:hidden;opacity:0;transition:.25s}
-.overlay.open{visibility:visible;opacity:1}
-.cart-panel{position:absolute;right:0;top:0;height:100%;width:420px;max-width:100%;background:white;padding:25px;display:flex;flex-direction:column;transform:translateX(100%);transition:.3s}
-.overlay.open .cart-panel{transform:translateX(0)}
-.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:20px}
-.cart-head h2{font-size:25px}
-.close{width:38px;height:38px;border:0;border-radius:8px;background:#eee;font-size:24px}
-.cart-list{flex:1;overflow:auto;list-style:none}
-.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0;border-bottom:1px solid #eee}
-.cart-row strong{font-size:13px}
-.cart-row small{display:block;color:#888;margin-top:5px}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{border:0;background:#eee;border-radius:6px;width:28px;height:28px}
-.remove{color:#e33}
-.cart-total{padding-top:20px;border-top:1px solid #eee}
-.total-line{display:flex;justify-content:space-between;margin-bottom:15px}
-.total-line strong{font-size:20px}
-.checkout,.clear{width:100%;padding:15px;border:0;border-radius:9px;font-weight:800}
-.checkout{background:var(--orange);color:white}
-.clear{margin-top:8px;background:#eee}
-.empty{text-align:center;padding:70px 0;color:#888}
-.no-results{text-align:center;padding:50px;color:#888;grid-column:1/-1}
-
-@media(max-width:850px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .hero-inner{grid-template-columns:1fr 1fr}
- nav{gap:12px}
-}
-@media(max-width:600px){
- .navbar{height:65px}
- .logo{font-size:19px}
- nav{display:none}
- .hero-inner{grid-template-columns:1fr;padding:45px 0}
- .hero-image{height:250px}
- .hero h1{font-size:49px}
- .grid{grid-template-columns:1fr}
- .car-image{height:260px}
- .benefit-grid{grid-template-columns:repeat(2,1fr);gap:20px}
- .benefit:nth-child(2){border:0}
- .footer-inner{flex-direction:column;text-align:center}
- .heading{align-items:start;gap:10px}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER Store — Магазин техники</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
+  <!-- Переключатель корзины на чистом CSS -->
+  <input type="checkbox" id="cart-open" class="state-toggle" />
 
-<header>
- <div class="container navbar">
-  <a class="logo" href="#">VÉLORA <span>MOTORS</span></a>
-  <nav>
-   <a href="#catalog">Автомобили</a>
-   <a href="#about">О нас</a>
-  </nav>
-  <button class="cart-button" id="openCart">Мой выбор <b id="cartCount">0</b></button>
- </div>
-</header>
+  <!-- Переключатели фильтра категорий на чистом CSS -->
+  <input type="radio" name="category" id="cat-all" class="state-toggle" checked />
+  <input type="radio" name="category" id="cat-phones" class="state-toggle" />
+  <input type="radio" name="category" id="cat-laptops" class="state-toggle" />
+  <input type="radio" name="category" id="cat-tablets" class="state-toggle" />
+  <input type="radio" name="category" id="cat-watches" class="state-toggle" />
+  <input type="radio" name="category" id="cat-audio" class="state-toggle" />
+  <input type="radio" name="category" id="cat-accessories" class="state-toggle" />
 
-<section class="hero">
- <div class="container hero-inner">
-  <div>
-   <div class="eyebrow">VÉLORA / COLLECTION 2026</div>
-   <h1>Созданы,<br>чтобы <span>выделяться.</span></h1>
-   <p class="description">Откройте мир автомобилей. Стиль, мощность и комфорт в каждой детали.</p>
-   <a href="#catalog" class="hero-link">Выбрать автомобиль →</a>
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+            <rect x="9" y="9" width="6" height="6"></rect>
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+          </svg>
+        </span>
+        <span>AETHER Store</span>
+      </a>
+
+      <label for="cart-open" class="cart-toggle">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>Корзина</span>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <!-- Главный экран -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+          </svg>
+          Экосистема нового поколения
+        </div>
+        <h1>Техника, которая <span>оживает</span></h1>
+        <p>Смартфоны, ноутбуки, планшеты, часы и аудио — с плавной 3D-анимацией на чистом HTML и CSS.</p>
+
+        <!-- 3D-иконки категорий (фильтр без JS) -->
+        <div class="categories">
+          <label for="cat-all" class="cat-btn cat-label-all">
+            <span class="cat-icon-wrap">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+            </span>
+            Все
+          </label>
+
+          <label for="cat-phones" class="cat-btn cat-label-phones">
+            <span class="cat-icon-wrap">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="3"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </span>
+            Телефоны
+          </label>
+
+          <label for="cat-laptops" class="cat-btn cat-label-laptops">
+            <span class="cat-icon-wrap">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0l1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path>
+              </svg>
+            </span>
+            Ноутбуки
+          </label>
+
+          <label for="cat-tablets" class="cat-btn cat-label-tablets">
+            <span class="cat-icon-wrap">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2.5"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </span>
+            Планшеты
+          </label>
+
+          <label for="cat-watches" class="cat-btn cat-label-watches">
+            <span class="cat-icon-wrap">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="6"></circle>
+                <polyline points="12 10 12 12 13 13"></polyline>
+                <path d="M9.5 2h5l1 4h-7l1-4zM9.5 22h5l1-4h-7l1 4z"></path>
+              </svg>
+            </span>
+            Часы
+          </label>
+
+          <label for="cat-audio" class="cat-btn cat-label-audio">
+            <span class="cat-icon-wrap">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+              </svg>
+            </span>
+            Аудио
+          </label>
+
+          <label for="cat-accessories" class="cat-btn cat-label-accessories">
+            <span class="cat-icon-wrap">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </span>
+            Аксессуары
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Каталог -->
+    <section class="catalog">
+      <div class="container">
+        <div class="grid">
+          <!-- Телефоны -->
+          <article class="card" data-cat="phones">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80" alt="iPhone 16 Pro Max" loading="lazy" />
+              <span class="card-badge">Телефон</span>
+            </div>
+            <div class="card-body">
+              <h3>iPhone 16 Pro Max</h3>
+              <p class="card-spec">6.9" OLED · A18 Pro · 256 ГБ</p>
+              <div class="card-bottom">
+                <span class="price">$1,199</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="phones">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=80" alt="iPhone 16 Pro" loading="lazy" />
+              <span class="card-badge">Телефон</span>
+            </div>
+            <div class="card-body">
+              <h3>iPhone 16 Pro</h3>
+              <p class="card-spec">6.3" ProMotion · Титан · 128 ГБ</p>
+              <div class="card-bottom">
+                <span class="price">$999</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="phones">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80" alt="iPhone 16" loading="lazy" />
+              <span class="card-badge">Телефон</span>
+            </div>
+            <div class="card-body">
+              <h3>iPhone 16</h3>
+              <p class="card-spec">6.1" Super Retina · 128 ГБ</p>
+              <div class="card-bottom">
+                <span class="price">$799</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="phones">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=800&q=80" alt="iPhone 15" loading="lazy" />
+              <span class="card-badge">Телефон</span>
+            </div>
+            <div class="card-body">
+              <h3>iPhone 15</h3>
+              <p class="card-spec">6.1" Dynamic Island · 128 ГБ</p>
+              <div class="card-bottom">
+                <span class="price">$699</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ноутбуки -->
+          <article class="card" data-cat="laptops">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" alt="MacBook Pro 16" loading="lazy" />
+              <span class="card-badge">Ноутбук</span>
+            </div>
+            <div class="card-body">
+              <h3>MacBook Pro 16" M4 Max</h3>
+              <p class="card-spec">Liquid Retina XDR · 36 ГБ · 1 ТБ</p>
+              <div class="card-bottom">
+                <span class="price">$3,499</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="laptops">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=800&q=80" alt="MacBook Pro 14" loading="lazy" />
+              <span class="card-badge">Ноутбук</span>
+            </div>
+            <div class="card-body">
+              <h3>MacBook Pro 14" M4</h3>
+              <p class="card-spec">14.2" XDR · 16 ГБ · 512 ГБ</p>
+              <div class="card-bottom">
+                <span class="price">$1,599</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="laptops">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=800&q=80" alt="MacBook Air 15" loading="lazy" />
+              <span class="card-badge">Ноутбук</span>
+            </div>
+            <div class="card-body">
+              <h3>MacBook Air 15" M3</h3>
+              <p class="card-spec">Тонкий корпус · 16 ГБ · 256 ГБ</p>
+              <div class="card-bottom">
+                <span class="price">$1,299</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Планшеты -->
+          <article class="card" data-cat="tablets">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80" alt="iPad Pro 13" loading="lazy" />
+              <span class="card-badge">Планшет</span>
+            </div>
+            <div class="card-body">
+              <h3>iPad Pro 13" M4</h3>
+              <p class="card-spec">Tandem OLED · Ultra Retina XDR</p>
+              <div class="card-bottom">
+                <span class="price">$1,299</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="tablets">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1561154464-82e9adf32764?auto=format&fit=crop&w=800&q=80" alt="iPad Air 11" loading="lazy" />
+              <span class="card-badge">Планшет</span>
+            </div>
+            <div class="card-body">
+              <h3>iPad Air 11" M2</h3>
+              <p class="card-spec">Liquid Retina · Apple Pencil Pro</p>
+              <div class="card-bottom">
+                <span class="price">$599</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="tablets">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=800&q=80" alt="iPad mini" loading="lazy" />
+              <span class="card-badge">Планшет</span>
+            </div>
+            <div class="card-body">
+              <h3>iPad mini</h3>
+              <p class="card-spec">8.3" · Компактный и мощный</p>
+              <div class="card-bottom">
+                <span class="price">$499</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Часы -->
+          <article class="card" data-cat="watches">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80" alt="Apple Watch Ultra 2" loading="lazy" />
+              <span class="card-badge">Часы</span>
+            </div>
+            <div class="card-body">
+              <h3>Apple Watch Ultra 2</h3>
+              <p class="card-spec">49 мм · Титан · GPS + Cellular</p>
+              <div class="card-bottom">
+                <span class="price">$799</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="watches">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=800&q=80" alt="Apple Watch Series 10" loading="lazy" />
+              <span class="card-badge">Часы</span>
+            </div>
+            <div class="card-body">
+              <h3>Apple Watch Series 10</h3>
+              <p class="card-spec">46 мм · Тонкий дисплей OLED</p>
+              <div class="card-bottom">
+                <span class="price">$399</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Аудио -->
+          <article class="card" data-cat="audio">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1613040809024-b4ef7ba99bc3?auto=format&fit=crop&w=800&q=80" alt="AirPods Max USB-C" loading="lazy" />
+              <span class="card-badge">Аудио</span>
+            </div>
+            <div class="card-body">
+              <h3>AirPods Max USB-C</h3>
+              <p class="card-spec">Пространственное аудио · ANC</p>
+              <div class="card-bottom">
+                <span class="price">$549</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="audio">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1606841837239-c5a1a4a07af7?auto=format&fit=crop&w=800&q=80" alt="AirPods Pro 2" loading="lazy" />
+              <span class="card-badge">Аудио</span>
+            </div>
+            <div class="card-body">
+              <h3>AirPods Pro 2</h3>
+              <p class="card-spec">Шумоподавление · MagSafe USB-C</p>
+              <div class="card-bottom">
+                <span class="price">$249</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="audio">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&w=800&q=80" alt="HomePod 2" loading="lazy" />
+              <span class="card-badge">Аудио</span>
+            </div>
+            <div class="card-body">
+              <h3>HomePod 2</h3>
+              <p class="card-spec">Умная колонка · Hi-Fi звук</p>
+              <div class="card-bottom">
+                <span class="price">$299</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Аксессуары -->
+          <article class="card" data-cat="accessories">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80" alt="Magic Keyboard" loading="lazy" />
+              <span class="card-badge">Аксессуар</span>
+            </div>
+            <div class="card-body">
+              <h3>Magic Keyboard</h3>
+              <p class="card-spec">Touch ID · Подсветка клавиш</p>
+              <div class="card-bottom">
+                <span class="price">$149</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="accessories">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=800&q=80" alt="Magic Mouse" loading="lazy" />
+              <span class="card-badge">Аксессуар</span>
+            </div>
+            <div class="card-body">
+              <h3>Magic Mouse</h3>
+              <p class="card-spec">Multi-Touch поверхность · USB-C</p>
+              <div class="card-bottom">
+                <span class="price">$79</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="accessories">
+            <div class="card-media">
+              <img src="https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=800&q=80" alt="MagSafe Charger Duo" loading="lazy" />
+              <span class="card-badge">Аксессуар</span>
+            </div>
+            <div class="card-body">
+              <h3>MagSafe Charger Duo</h3>
+              <p class="card-spec">Быстрая беспроводная зарядка</p>
+              <div class="card-bottom">
+                <span class="price">$129</span>
+                <label for="cart-open" class="add-to-cart">Заказать</label>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 AETHER Store — Чистый HTML и CSS без JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Панель корзины / заказа (открывается без JS) -->
+  <div class="cart-modal">
+    <label for="cart-open" class="cart-backdrop"></label>
+    <div class="cart-content">
+      <div class="cart-header">
+        <h2>Оформление заказа</h2>
+        <label for="cart-open" class="cart-close" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </label>
+      </div>
+      <div class="cart-body-info">
+        <p class="cart-note">Оставьте заявку на выбранную технику — менеджер свяжется с вами для подтверждения.</p>
+        <div class="order-field">
+          <span>Ваше имя</span>
+          <input type="text" placeholder="Введите имя" />
+        </div>
+        <div class="order-field">
+          <span>Телефон или Telegram</span>
+          <input type="text" placeholder="+998 90 000 00 00" />
+        </div>
+        <label for="cart-open" class="btn-primary">Отправить заявку</label>
+        <label for="cart-open" class="cart-clear">Продолжить покупки</label>
+      </div>
+    </div>
   </div>
-  <div class="hero-image">
-   <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=90" alt="Автомобиль">
-  </div>
- </div>
-</section>
-
-<section class="catalog" id="catalog">
- <div class="container">
-  <div class="heading">
-   <div>
-    <div class="eyebrow">НАША КОЛЛЕКЦИЯ</div>
-    <h2>Найди свой характер</h2>
-   </div>
-   <div class="counter"><strong id="visibleCount">50</strong> автомобилей</div>
-  </div>
-
-  <input class="search" id="search" placeholder="Поиск автомобиля...">
-
-  <div class="filters">
-   <button class="filter active" data-filter="Все">Все автомобили</button>
-   <button class="filter" data-filter="Sport">Sport</button>
-   <button class="filter" data-filter="SUV">SUV</button>
-   <button class="filter" data-filter="Luxury">Luxury</button>
-   <button class="filter" data-filter="Electric">Electric</button>
-  </div>
-
-  <div class="grid" id="carGrid"></div>
- </div>
-</section>
-
-<section class="benefits" id="about">
- <div class="container benefit-grid">
-  <div class="benefit"><strong>50</strong><span>Моделей в каталоге</span></div>
-  <div class="benefit"><strong>24/7</strong><span>Поддержка клиентов</span></div>
-  <div class="benefit"><strong>2026</strong><span>Новая коллекция</span></div>
-  <div class="benefit"><strong>VÉLORA</strong><span>Движение со стилем</span></div>
- </div>
-</section>
-
-<footer>
- <div class="container footer-inner">
-  <a class="logo" href="#">VÉLORA <span>MOTORS</span></a>
-  <p>© 2026 VÉLORA MOTORS. Все права защищены.</p>
- </div>
-</footer>
-
-<div class="overlay" id="overlay">
- <div class="cart-panel">
-  <div class="cart-head">
-   <h2>Мой выбор</h2>
-   <button class="close" id="closeCart">×</button>
-  </div>
-  <ul class="cart-list" id="cartList"></ul>
-  <div class="cart-total">
-   <div class="total-line"><span>Итого:</span><strong id="total">0 сум</strong></div>
-   <button class="checkout" id="checkout">Оставить заявку</button>
-   <button class="clear" id="clearCart">Очистить корзину</button>
-  </div>
- </div>
-</div>
-
-<script>
-const cars = [
-["Aster GT",485000000,"Sport"],
-["Soren S",620000000,"Luxury"],
-["Nox R",570000000,"Electric"],
-["Terra X",395000000,"SUV"],
-["Aero 8",710000000,"Sport"],
-["Vantage R",890000000,"Sport"],
-["Phantom X",950000000,"Luxury"],
-["Falcon RS",780000000,"Sport"],
-["Urban S",290000000,"SUV"],
-["Monarch",680000000,"Luxury"],
-["Raptor",520000000,"SUV"],
-["Velocity",1200000000,"Sport"],
-["Titan X",430000000,"SUV"],
-["Storm GT",720000000,"Sport"],
-["Royal S",850000000,"Luxury"],
-["Venom R",990000000,"Sport"],
-["Eclipse",560000000,"Electric"],
-["Aurora",390000000,"Electric"],
-["Mustang V",650000000,"Sport"],
-["Falcon X",740000000,"SUV"],
-["Legend GT",810000000,"Luxury"],
-["Shadow",470000000,"Sport"],
-["Blaze R",920000000,"Sport"],
-["Orion",510000000,"Electric"],
-["Galaxy S",630000000,"Luxury"],
-["Hunter X",580000000,"SUV"],
-["Imperial",1100000000,"Luxury"],
-["Turbo RS",760000000,"Sport"],
-["Night Rider",680000000,"Sport"],
-["Vortex GT",870000000,"Sport"],
-["Phantom R",1250000000,"Luxury"],
-["Diamond",950000000,"Luxury"],
-["Cobra S",490000000,"Sport"],
-["Matrix",350000000,"Electric"],
-["Predator",790000000,"SUV"],
-["Infinity X",890000000,"Luxury"],
-["Grand Tour",670000000,"Luxury"],
-["Silver GT",540000000,"Sport"],
-["Black Edition",1050000000,"Luxury"],
-["Thunder",830000000,"SUV"],
-["Elite S",610000000,"Luxury"],
-["Ranger X",460000000,"SUV"],
-["Supreme",980000000,"Luxury"],
-["Ultra GT",1350000000,"Sport"],
-["Apex R",1150000000,"Sport"],
-["Drifter",410000000,"Sport"],
-["Quantum",880000000,"Electric"],
-["Titanium",730000000,"SUV"],
-["Majestic",1200000000,"Luxury"],
-["Scorpion",690000000,"Sport"]
-];
-
-const images=[
-"photo-1503376780353-7e6692767b70",
-"photo-1618843479313-40f8afb4b4d8",
-"photo-1492144534655-ae79c964c9d7",
-"photo-1606664515524-ed2f786a0bd6",
-"photo-1504215680853-026ed2a45def",
-"photo-1549317661-bd32c8ce0db2",
-"photo-1603584173870-7f23fdae1b7a",
-"photo-1552519507-da3b142c6e3d",
-"photo-1503736334956-4c8f8e92946d",
-"photo-1519608487953-e999c86e7455"
-];
-
-const grid=document.getElementById("carGrid");
-const search=document.getElementById("search");
-const cartList=document.getElementById("cartList");
-const overlay=document.getElementById("overlay");
-
-let cart=[];
-let activeFilter="Все";
-
-function money(value){
- return value.toLocaleString("ru-RU")+" сум";
-}
-
-function renderCars(){
- const query=search.value.toLowerCase();
-
- const filtered=cars.map((car,index)=>({...car,index}))
- .filter(car=>{
-  const category=activeFilter==="Все"||car[2]===activeFilter;
-  const matches=car[0].toLowerCase().includes(query);
-  return category&&matches;
- });
-
- grid.innerHTML="";
-
- document.getElementById("visibleCount").textContent=filtered.length;
-
- if(!filtered.length){
-  grid.innerHTML='<div class="no-results">Автомобили не найдены</div>';
-  return;
- }
-
- filtered.forEach(car=>{
-  const card=document.createElement("article");
-  card.className="card";
-
-  const image=document.createElement("div");
-  image.className="car-image";
-
-  const tag=document.createElement("span");
-  tag.className="tag";
-  tag.textContent=car[2];
-
-  const img=document.createElement("img");
-  img.src="https://images.unsplash.com/"+images[car.index%images.length]+"?auto=format&fit=crop&w=900&q=85";
-  img.alt=car[0];
-  img.loading="lazy";
-
-  image.append(tag,img);
-
-  const body=document.createElement("div");
-  body.className="card-body";
-
-  const brand=document.createElement("p");
-  brand.className="brand";
-  brand.textContent="VÉLORA / COLLECTION 2026";
-
-  const title=document.createElement("h3");
-  title.textContent=car[0];
-
-  const bottom=document.createElement("div");
-  bottom.className="card-bottom";
-
-  const price=document.createElement("p");
-  price.className="price";
-
-  const strong=document.createElement("strong");
-  strong.textContent=money(car[1]);
-  price.append(strong);
-
-  const button=document.createElement("button");
-  button.className="add";
-  button.textContent="+";
-  button.dataset.index=car.index;
-  button.setAttribute("aria-label","Добавить "+car[0]);
-
-  bottom.append(price,button);
-  body.append(brand,title,bottom);
-  card.append(image,body);
-  grid.append(card);
- });
-}
-
-function renderCart(){
- cartList.innerHTML="";
- let total=0;
- let count=0;
-
- if(cart.length===0){
-  cartList.innerHTML='<li class="empty">Ваша корзина пока пуста</li>';
- }
-
- cart.forEach((item,index)=>{
-  total+=item.price*item.qty;
-  count+=item.qty;
-
-  const li=document.createElement("li");
-  li.className="cart-row";
-
-  const info=document.createElement("div");
-  const name=document.createElement("strong");
-  name.textContent=item.name;
-
-  const price=document.createElement("small");
-  price.textContent=money(item.price);
-
-  info.append(name,price);
-
-  const actions=document.createElement("div");
-  actions.className="qty";
-
-  const minus=document.createElement("button");
-  minus.textContent="−";
-  minus.dataset.action="minus";
-  minus.dataset.index=index;
-
-  const quantity=document.createElement("span");
-  quantity.textContent=item.qty;
-
-  const plus=document.createElement("button");
-  plus.textContent="+";
-  plus.dataset.action="plus";
-  plus.dataset.index=index;
-
-  const remove=document.createElement("button");
-  remove.textContent="×";
-  remove.className="remove";
-  remove.dataset.action="remove";
-  remove.dataset.index=index;
-
-  actions.append(minus,quantity,plus,remove);
-  li.append(info,actions);
-  cartList.append(li);
- });
-
- document.getElementById("cartCount").textContent=count;
- document.getElementById("total").textContent=money(total);
-}
-
-grid.addEventListener("click",event=>{
- const button=event.target.closest(".add");
- if(!button)return;
-
- const index=Number(button.dataset.index);
- const car=cars[index];
- const existing=cart.find(item=>item.name===car[0]);
-
- if(existing)existing.qty++;
- else cart.push({name:car[0],price:car[1],qty:1});
-
- button.textContent="✓";
- setTimeout(()=>button.textContent="+",500);
- renderCart();
-});
-
-cartList.addEventListener("click",event=>{
- const button=event.target.closest("[data-action]");
- if(!button)return;
-
- const index=Number(button.dataset.index);
- const item=cart[index];
-
- if(!item)return;
-
- if(button.dataset.action==="plus")item.qty++;
- if(button.dataset.action==="minus")item.qty--;
- if(button.dataset.action==="remove"||item.qty<=0)cart.splice(index,1);
-
- renderCart();
-});
-
-document.getElementById("openCart").onclick=()=>overlay.classList.add("open");
-document.getElementById("closeCart").onclick=()=>overlay.classList.remove("open");
-
-overlay.addEventListener("click",event=>{
- if(event.target===overlay)overlay.classList.remove("open");
-});
-
-document.getElementById("clearCart").onclick=()=>{
- cart=[];
- renderCart();
-};
-
-document.getElementById("checkout").onclick=()=>{
- if(!cart.length){
-  alert("Сначала выберите автомобиль!");
-  return;
- }
-
- const message=cart.map(item=>item.name+" — "+item.qty+" шт.").join("\n");
- alert("Ваш выбор:\n"+message+"\n\nОбщая стоимость: "+money(cart.reduce((sum,item)=>sum+item.price*item.qty,0))+"\n\nДля оформления свяжитесь с менеджером.");
-};
-
-search.addEventListener("input",renderCars);
-
-document.querySelectorAll(".filter").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  activeFilter=button.dataset.filter;
-  renderCars();
- });
-});
-
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape")overlay.classList.remove("open");
-});
-
-renderCars();
-renderCart();
-</script>
-
 </body>
 </html>
