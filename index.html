@@ -1,455 +1,870 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AETHER Store — Магазин техники</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <!-- Переключатель корзины на чистом CSS -->
-  <input type="checkbox" id="cart-open" class="state-toggle" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AETHER Store — Магазин техники</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Переключатель корзины -->
+    <input type="checkbox" id="cart-open" class="state-toggle" />
 
-  <!-- Переключатели фильтра категорий на чистом CSS -->
-  <input type="radio" name="category" id="cat-all" class="state-toggle" checked />
-  <input type="radio" name="category" id="cat-phones" class="state-toggle" />
-  <input type="radio" name="category" id="cat-laptops" class="state-toggle" />
-  <input type="radio" name="category" id="cat-tablets" class="state-toggle" />
-  <input type="radio" name="category" id="cat-watches" class="state-toggle" />
-  <input type="radio" name="category" id="cat-audio" class="state-toggle" />
-  <input type="radio" name="category" id="cat-accessories" class="state-toggle" />
+    <!-- Переключатели фильтра категорий -->
+    <input
+      type="radio"
+      name="category"
+      id="cat-all"
+      class="state-toggle"
+      checked
+    />
+    <input type="radio" name="category" id="cat-phones" class="state-toggle" />
+    <input type="radio" name="category" id="cat-laptops" class="state-toggle" />
+    <input type="radio" name="category" id="cat-tablets" class="state-toggle" />
+    <input type="radio" name="category" id="cat-watches" class="state-toggle" />
+    <input type="radio" name="category" id="cat-audio" class="state-toggle" />
+    <input
+      type="radio"
+      name="category"
+      id="cat-accessories"
+      class="state-toggle"
+    />
 
-  <!-- Шапка -->
-  <header class="header">
-    <div class="container header-inner">
-      <a href="#" class="logo">
-        <span class="logo-icon">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-            <rect x="9" y="9" width="6" height="6"></rect>
-            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+    <!-- Шапка -->
+    <header class="header">
+      <div class="container header-inner">
+        <a href="#" class="logo">
+          <span class="logo-icon">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6"></rect>
+              <path
+                d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"
+              ></path>
+            </svg>
+          </span>
+          <span>AETHER Store</span>
+        </a>
+
+        <label for="cart-open" class="cart-toggle">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
           </svg>
-        </span>
-        <span>AETHER Store</span>
-      </a>
-
-      <label for="cart-open" class="cart-toggle">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <path d="M16 10a4 4 0 0 1-8 0"></path>
-        </svg>
-        <span>Корзина</span>
-      </label>
-    </div>
-  </header>
-
-  <main>
-    <!-- Главный экран -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-eyebrow">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
-          </svg>
-          Экосистема нового поколения
-        </div>
-        <h1>Техника, которая <span>оживает</span></h1>
-        <p>Смартфоны, ноутбуки, планшеты, часы и аудио — с плавной 3D-анимацией на чистом HTML и CSS.</p>
-
-        <!-- 3D-иконки категорий (фильтр без JS) -->
-        <div class="categories">
-          <label for="cat-all" class="cat-btn cat-label-all">
-            <span class="cat-icon-wrap">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-              </svg>
-            </span>
-            Все
-          </label>
-
-          <label for="cat-phones" class="cat-btn cat-label-phones">
-            <span class="cat-icon-wrap">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="5" y="2" width="14" height="20" rx="3"></rect>
-                <line x1="12" y1="18" x2="12.01" y2="18"></line>
-              </svg>
-            </span>
-            Телефоны
-          </label>
-
-          <label for="cat-laptops" class="cat-btn cat-label-laptops">
-            <span class="cat-icon-wrap">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0l1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path>
-              </svg>
-            </span>
-            Ноутбуки
-          </label>
-
-          <label for="cat-tablets" class="cat-btn cat-label-tablets">
-            <span class="cat-icon-wrap">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="2" width="16" height="20" rx="2.5"></rect>
-                <line x1="12" y1="18" x2="12.01" y2="18"></line>
-              </svg>
-            </span>
-            Планшеты
-          </label>
-
-          <label for="cat-watches" class="cat-btn cat-label-watches">
-            <span class="cat-icon-wrap">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="6"></circle>
-                <polyline points="12 10 12 12 13 13"></polyline>
-                <path d="M9.5 2h5l1 4h-7l1-4zM9.5 22h5l1-4h-7l1 4z"></path>
-              </svg>
-            </span>
-            Часы
-          </label>
-
-          <label for="cat-audio" class="cat-btn cat-label-audio">
-            <span class="cat-icon-wrap">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-              </svg>
-            </span>
-            Аудио
-          </label>
-
-          <label for="cat-accessories" class="cat-btn cat-label-accessories">
-            <span class="cat-icon-wrap">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-            </span>
-            Аксессуары
-          </label>
-        </div>
-      </div>
-    </section>
-
-    <!-- Каталог -->
-    <section class="catalog">
-      <div class="container">
-        <div class="grid">
-          <!-- Телефоны -->
-          <article class="card" data-cat="phones">
-            <div class="card-media">
-              <img src="https://www.worldshop.eu/media/Image/desktopWidthDesktop-webp/.f3rn790Z/Image-26674/apple-iphone16pro-max-smartphone-512gb-white-titanium.webp" alt="iPhone 16 Pro Max" />
-              <span class="card-badge">Телефон</span>
-            </div>
-            <div class="card-body">
-              <h3>iPhone 16 Pro Max</h3>
-              <p class="card-spec">6.9" OLED · A18 Pro · 256 ГБ</p>
-              <div class="card-bottom">
-                <span class="price">$1,199</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="phones">
-            <div class="card-media">
-              <img src="https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/plain/s3://cms/product/1b/a7/1ba7a4e2b21549bdd8820f9a8abf2c78/250331120258155533.webp" alt="Iphone 16 pro" />
-              <span class="card-badge">Телефон</span>
-            </div>
-            <div class="card-body">
-              <h3>iPhone 16 Pro</h3>
-              <p class="card-spec">6.3" ProMotion · Титан · 128 ГБ</p>
-              <div class="card-bottom">
-                <span class="price">$999</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="phones">
-            <div class="card-media">
-              <img src="https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/plain/s3://cms/product/a0/98/a0984fe41fc335f8195bc46eb02762e1/250331120132866795.webp" alt="iPhone 16" loading="lazy" />
-              <span class="card-badge">Телефон</span>
-            </div>
-            <div class="card-body">
-              <h3>iPhone 16</h3>
-              <p class="card-spec">6.1" Super Retina · 128 ГБ</p>
-              <div class="card-bottom">
-                <span class="price">$799</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="phones">
-            <div class="card-media">
-              <img src="https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/plain/s3://cms/product/77/69/7769548220e408eca83b01da601001db/250331120239201231.webp" alt="iPhone 15" loading="lazy" />
-              <span class="card-badge">Телефон</span>
-            </div>
-            <div class="card-body">
-              <h3>iPhone 15</h3>
-              <p class="card-spec">6.1" Dynamic Island · 128 ГБ</p>
-              <div class="card-bottom">
-                <span class="price">$699</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <!-- Ноутбуки -->
-          <article class="card" data-cat="laptops">
-            <div class="card-media">
-              <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" alt="MacBook Pro 16" loading="lazy" />
-              <span class="card-badge">Ноутбук</span>
-            </div>
-            <div class="card-body">
-              <h3>MacBook Pro 16" M4 Max</h3>
-              <p class="card-spec">Liquid Retina XDR · 36 ГБ · 1 ТБ</p>
-              <div class="card-bottom">
-                <span class="price">$3,499</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="laptops">
-            <div class="card-media">
-              <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=800&q=80" alt="MacBook Pro 14" loading="lazy" />
-              <span class="card-badge">Ноутбук</span>
-            </div>
-            <div class="card-body">
-              <h3>MacBook Pro 14" M4</h3>
-              <p class="card-spec">14.2" XDR · 16 ГБ · 512 ГБ</p>
-              <div class="card-bottom">
-                <span class="price">$1,599</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="laptops">
-            <div class="card-media">
-              <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=800&q=80" alt="MacBook Air 15" loading="lazy" />
-              <span class="card-badge">Ноутбук</span>
-            </div>
-            <div class="card-body">
-              <h3>MacBook Air 15" M3</h3>
-              <p class="card-spec">Тонкий корпус · 16 ГБ · 256 ГБ</p>
-              <div class="card-bottom">
-                <span class="price">$1,299</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <!-- Планшеты -->
-          <article class="card" data-cat="tablets">
-            <div class="card-media">
-              <img src="https://assets.asaxiy.uz/product/items/desktop/4a8ef1c7bc3fd9e2a7d3455a1e3a5d4020250114184036746028G1BUFIA8x.jpg.webp" alt="iPad Pro 13" loading="lazy" />
-              <span class="card-badge">Планшет</span>
-            </div>
-            <div class="card-body">
-              <h3>iPad Pro 13" M4</h3>
-              <p class="card-spec">Tandem OLED · Ultra Retina XDR</p>
-              <div class="card-bottom">
-                <span class="price">$1,299</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="tablets">
-            <div class="card-media">
-              <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-ipad-air-11inch-m2-wifi-spacegray-202504_AV1?wid=1144&hei=1144&fmt=jpeg&qlt=90&.v=ejFkbU9MZ3c3VG10WjJvMnd0Uit3aUFDdGNrU2h5NUVkeUR1T0Jlb3RUUUhyTlIvbjZ3a3F2Znl4ckJlZDB4OFNLSm1kS0VDOVZ3d0tZcHhJU21qRUYzaTQrYy82TUg0cFZQeUN1eC9DMlZQbVk5dEptdWN0U0JLTmlzemlqUkduRGNtZWxKVjFFOUlwM2FVREJXNjFn" alt="iPad Air 11" loading="lazy" />
-              <span class="card-badge">Планшет</span>
-            </div>
-            <div class="card-body">
-              <h3>iPad Air 11" M2</h3>
-              <p class="card-spec">Liquid Retina · Apple Pencil Pro</p>
-              <div class="card-bottom">
-                <span class="price">$599</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="tablets">
-            <div class="card-media">
-              <img src="https://asset.openshop.uz/uploads/products/photos/202601/fgA6kqNRQHpBm8setIphiWbgNzxwtrgi.jpg" alt="iPad mini" loading="lazy" />
-              <span class="card-badge">Планшет</span>
-            </div>
-            <div class="card-body">
-              <h3>iPad mini</h3>
-              <p class="card-spec">8.3" · Компактный и мощный</p>
-              <div class="card-bottom">
-                <span class="price">$499</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <!-- Часы -->
-          <article class="card" data-cat="watches">
-            <div class="card-media">
-              <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80" alt="Apple Watch Ultra 2" loading="lazy" />
-              <span class="card-badge">Часы</span>
-            </div>
-            <div class="card-body">
-              <h3>Apple Watch Ultra 2</h3>
-              <p class="card-spec">49 мм · Титан · GPS + Cellular</p>
-              <div class="card-bottom">
-                <span class="price">$799</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="watches">
-            <div class="card-media">
-              <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=800&q=80" alt="Apple Watch Series 10" loading="lazy" />
-              <span class="card-badge">Часы</span>
-            </div>
-            <div class="card-body">
-              <h3>Apple Watch Series 10</h3>
-              <p class="card-spec">46 мм · Тонкий дисплей OLED</p>
-              <div class="card-bottom">
-                <span class="price">$399</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <!-- Аудио -->
-          <article class="card" data-cat="audio">
-            <div class="card-media">
-              <img src="https://asset.openshop.uz/uploads/products/thumbnail/202607/fpPKnlyiiCyoSlo744JJ0BxMEbdyg3l6.jpg" alt="AirPods Max USB-C" loading="lazy" />
-              <span class="card-badge">Аудио</span>
-            </div>
-            <div class="card-body">
-              <h3>AirPods Max USB-C</h3>
-              <p class="card-spec">Пространственное аудио · ANC</p>
-              <div class="card-bottom">
-                <span class="price">$549</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="audio">
-            <div class="card-media">
-              <img src="https://cf.value4it.com/share/common/rc/Apple/AirPods_Pro_2/images/chargers_small_2x.png?600003fff910" alt="AirPods Pro 2" loading="lazy" />
-              <span class="card-badge">Аудио</span>
-            </div>
-            <div class="card-body">
-              <h3>AirPods Pro 2</h3>
-              <p class="card-spec">Шумоподавление · MagSafe USB-C</p>
-              <div class="card-bottom">
-                <span class="price">$249</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="audio">
-            <div class="card-media">
-              <img src="https://static.digitecgalaxus.ch/im/Files/7/4/8/6/8/0/0/1/apple-Homepod2-test-titelbild21.png?impolicy=teaser&resizeWidth=700&resizeHeight=350" alt="HomePod 2" loading="lazy" />
-              <span class="card-badge">Аудио</span>
-            </div>
-            <div class="card-body">
-              <h3>HomePod 2</h3>
-              <p class="card-spec">Умная колонка · Hi-Fi звук</p>
-              <div class="card-bottom">
-                <span class="price">$299</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <!-- Аксессуары -->
-          <article class="card" data-cat="accessories">
-            <div class="card-media">
-              <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MJLX4?wid=1144&hei=1144&fmt=jpeg&qlt=90&.v=UDcrdXE4Y0EzWmdoelpQcXZHbTZQUWtuVHYzMERCZURia3c5SzJFOTlPaE0vbWJBeE8zbVUycjJOTFNZNnM1R3NnRjVidkIvZTZCcXoxZ0J5NFZkeXc" alt="Magic Keyboard" loading="lazy" />
-              <span class="card-badge">Аксессуар</span>
-            </div>
-            <div class="card-body">
-              <h3>Magic Keyboard</h3>
-              <p class="card-spec">Touch ID · Подсветка клавиш</p>
-              <div class="card-bottom">
-                <span class="price">$149</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="accessories">
-            <div class="card-media">
-              <img src="https://asset.openshop.uz/uploads/products/photos/202609/M5mv3GSdL4TP5j6dqRHyA4mFpXsmWSbS.jpg" alt="Magic Mouse" loading="lazy" />
-              <span class="card-badge">Аксессуар</span>
-            </div>
-            <div class="card-body">
-              <h3>Magic Mouse</h3>
-              <p class="card-spec">Multi-Touch поверхность · USB-C</p>
-              <div class="card-bottom">
-                <span class="price">$79</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="accessories">
-            <div class="card-media">
-              <img src="https://m.media-amazon.com/images/I/61va2nt9fBL.jpg" alt="MagSafe Charger Duo" loading="lazy" />
-              <span class="card-badge">Аксессуар</span>
-            </div>
-            <div class="card-body">
-              <h3>MagSafe Charger Duo</h3>
-              <p class="card-spec">Быстрая беспроводная зарядка</p>
-              <div class="card-bottom">
-                <span class="price">$129</span>
-                <label for="cart-open" class="add-to-cart">Заказать</label>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p>© 2026 AETHER Store</p>
-    </div>
-  </footer>
-
-  <!-- Панель корзины / заказа (открывается без JS) -->
-  <div class="cart-modal">
-    <label for="cart-open" class="cart-backdrop"></label>
-    <div class="cart-content">
-      <div class="cart-header">
-        <h2>Оформление заказа</h2>
-        <label for="cart-open" class="cart-close" aria-label="Закрыть">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+          <span>Корзина</span>
+          <span class="cart-count" id="cart-count">0</span>
         </label>
       </div>
-      <div class="cart-body-info">
-        <p class="cart-note">Оставьте заявку на выбранную технику — менеджер свяжется с вами для подтверждения.</p>
-        <div class="order-field">
-          <span>Ваше имя</span>
-          <input type="text" placeholder="Введите имя" />
+    </header>
+
+    <main>
+      <!-- Главный экран -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-eyebrow">
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"
+              ></path>
+            </svg>
+            Экосистема нового поколения
+          </div>
+          <h1>Техника, которая <span>оживает</span></h1>
+          <p>
+            Смартфоны, ноутбуки, планшеты, часы и аудио — нажмите на любой
+            товар, чтобы открыть подробную карточку.
+          </p>
+
+          <!-- 3D-иконки категорий -->
+          <div class="categories">
+            <label for="cat-all" class="cat-btn cat-label-all">
+              <span class="cat-icon-wrap">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+              </span>
+              Все
+            </label>
+
+            <label for="cat-phones" class="cat-btn cat-label-phones">
+              <span class="cat-icon-wrap">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="5" y="2" width="14" height="20" rx="3"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </span>
+              Телефоны
+            </label>
+
+            <label for="cat-laptops" class="cat-btn cat-label-laptops">
+              <span class="cat-icon-wrap">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0l1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"
+                  ></path>
+                </svg>
+              </span>
+              Ноутбуки
+            </label>
+
+            <label for="cat-tablets" class="cat-btn cat-label-tablets">
+              <span class="cat-icon-wrap">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="4" y="2" width="16" height="20" rx="2.5"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </span>
+              Планшеты
+            </label>
+
+            <label for="cat-watches" class="cat-btn cat-label-watches">
+              <span class="cat-icon-wrap">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="6"></circle>
+                  <polyline points="12 10 12 12 13 13"></polyline>
+                  <path d="M9.5 2h5l1 4h-7l1-4zM9.5 22h5l1-4h-7l1 4z"></path>
+                </svg>
+              </span>
+              Часы
+            </label>
+
+            <label for="cat-audio" class="cat-btn cat-label-audio">
+              <span class="cat-icon-wrap">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                  <path
+                    d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"
+                  ></path>
+                </svg>
+              </span>
+              Аудио
+            </label>
+
+            <label for="cat-accessories" class="cat-btn cat-label-accessories">
+              <span class="cat-icon-wrap">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+                  ></polygon>
+                </svg>
+              </span>
+              Аксессуары
+            </label>
+          </div>
         </div>
-        <div class="order-field">
-          <span>Телефон или Telegram</span>
-          <input type="text" placeholder="+998 90 000 00 00" />
+      </section>
+
+      <!-- Каталог -->
+      <section class="catalog">
+        <div class="container">
+          <div class="grid">
+            <!-- Телефоны -->
+            <article
+              class="card"
+              data-cat="phones"
+              data-title="iPhone 16 Pro Max"
+              data-spec='6.9" OLED · A18 Pro · 256 ГБ'
+              data-price="1199"
+              data-rating="4.9"
+              data-reviews="1284"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://www.worldshop.eu/media/Image/desktopWidthDesktop-webp/.f3rn790Z/Image-26674/apple-iphone16pro-max-smartphone-512gb-white-titanium.webp"
+                  alt="iPhone 16 Pro Max"
+                />
+                <span class="card-badge">Телефон</span>
+              </div>
+              <div class="card-body">
+                <h3>iPhone 16 Pro Max</h3>
+                <p class="card-spec">6.9" OLED · A18 Pro · 256 ГБ</p>
+                <div class="card-bottom">
+                  <span class="price">$1,199</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-cat="phones"
+              data-title="iPhone 16 Pro"
+              data-spec='6.3" ProMotion · Титан · 128 ГБ'
+              data-price="999"
+              data-rating="4.9"
+              data-reviews="842"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/plain/s3://cms/product/1b/a7/1ba7a4e2b21549bdd8820f9a8abf2c78/250331120258155533.webp"
+                  alt="iPhone 16 Pro"
+                />
+                <span class="card-badge">Телефон</span>
+              </div>
+              <div class="card-body">
+                <h3>iPhone 16 Pro</h3>
+                <p class="card-spec">6.3" ProMotion · Титан · 128 ГБ</p>
+                <div class="card-bottom">
+                  <span class="price">$999</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-cat="phones"
+              data-title="iPhone 16"
+              data-spec='6.1" Super Retina · 128 ГБ'
+              data-price="799"
+              data-rating="4.8"
+              data-reviews="615"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/plain/s3://cms/product/a0/98/a0984fe41fc335f8195bc46eb02762e1/250331120132866795.webp"
+                  alt="iPhone 16"
+                  loading="lazy"
+                />
+                <span class="card-badge">Телефон</span>
+              </div>
+              <div class="card-body">
+                <h3>iPhone 16</h3>
+                <p class="card-spec">6.1" Super Retina · 128 ГБ</p>
+                <div class="card-bottom">
+                  <span class="price">$799</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-cat="phones"
+              data-title="iPhone 15"
+              data-spec='6.1" Dynamic Island · 128 ГБ'
+              data-price="699"
+              data-rating="4.8"
+              data-reviews="2190"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/plain/s3://cms/product/77/69/7769548220e408eca83b01da601001db/250331120239201231.webp"
+                  alt="iPhone 15"
+                  loading="lazy"
+                />
+                <span class="card-badge">Телефон</span>
+              </div>
+              <div class="card-body">
+                <h3>iPhone 15</h3>
+                <p class="card-spec">6.1" Dynamic Island · 128 ГБ</p>
+                <div class="card-bottom">
+                  <span class="price">$699</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Ноутбуки -->
+            <article
+              class="card"
+              data-cat="laptops"
+              data-title='MacBook Pro 16" M4 Max'
+              data-spec="Liquid Retina XDR · 36 ГБ · 1 ТБ"
+              data-price="3499"
+              data-rating="5.0"
+              data-reviews="312"
+            >
+              <div class="card-media dark-studio photo-cover">
+                <img
+                  src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80"
+                  alt="MacBook Pro 16"
+                  loading="lazy"
+                />
+                <span class="card-badge">Ноутбук</span>
+              </div>
+              <div class="card-body">
+                <h3>MacBook Pro 16" M4 Max</h3>
+                <p class="card-spec">Liquid Retina XDR · 36 ГБ · 1 ТБ</p>
+                <div class="card-bottom">
+                  <span class="price">$3,499</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-cat="laptops"
+              data-title='MacBook Pro 14" M4'
+              data-spec='14.2" XDR · 16 ГБ · 512 ГБ'
+              data-price="1599"
+              data-rating="4.9"
+              data-reviews="480"
+            >
+              <div class="card-media dark-studio photo-cover">
+                <img
+                  src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=800&q=80"
+                  alt="MacBook Pro 14"
+                  loading="lazy"
+                />
+                <span class="card-badge">Ноутбук</span>
+              </div>
+              <div class="card-body">
+                <h3>MacBook Pro 14" M4</h3>
+                <p class="card-spec">14.2" XDR · 16 ГБ · 512 ГБ</p>
+                <div class="card-bottom">
+                  <span class="price">$1,599</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-cat="laptops"
+              data-title='MacBook Air 15" M3'
+              data-spec="Тонкий корпус · 16 ГБ · 256 ГБ"
+              data-price="1299"
+              data-rating="4.9"
+              data-reviews="710"
+            >
+              <div class="card-media dark-studio photo-cover">
+                <img
+                  src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=800&q=80"
+                  alt="MacBook Air 15"
+                  loading="lazy"
+                />
+                <span class="card-badge">Ноутбук</span>
+              </div>
+              <div class="card-body">
+                <h3>MacBook Air 15" M3</h3>
+                <p class="card-spec">Тонкий корпус · 16 ГБ · 256 ГБ</p>
+                <div class="card-bottom">
+                  <span class="price">$1,299</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Планшеты -->
+            <article
+              class="card"
+              data-cat="tablets"
+              data-title='iPad Pro 13" M4'
+              data-spec="Tandem OLED · Ultra Retina XDR"
+              data-price="1299"
+              data-rating="4.9"
+              data-reviews="275"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://maxcom.uz/storage/product/hB78iBYPpbbLVtuVaf566RxxOOpRL84kqQOusXy3.png"
+                  alt="iPad Pro 13"
+                  loading="lazy"
+                />
+                <span class="card-badge">Планшет</span>
+              </div>
+              <div class="card-body">
+                <h3>iPad Pro 13" M4</h3>
+                <p class="card-spec">Tandem OLED · Ultra Retina XDR</p>
+                <div class="card-bottom">
+                  <span class="price">$1,299</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-cat="tablets"
+              data-title='iPad Air 11" M2'
+              data-spec="Liquid Retina · Apple Pencil Pro"
+              data-price="599"
+              data-rating="4.8"
+              data-reviews="540"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/w:512/plain/s3://cms/product/86/86/868664f9d715eae4ad81a93428026da3/260303190022769545.webp"
+                  alt="iPad Air 11"
+                  loading="lazy"
+                />
+                <span class="card-badge">Планшет</span>
+              </div>
+              <div class="card-body">
+                <h3>iPad Air 11" M2</h3>
+                <p class="card-spec">Liquid Retina · Apple Pencil Pro</p>
+                <div class="card-bottom">
+                  <span class="price">$599</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-cat="tablets"
+              data-title="iPad mini"
+              data-spec='8.3" · Компактный и мощный'
+              data-price="499"
+              data-rating="4.8"
+              data-reviews="398"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://www.apple.com/v/ipad-mini/a/images/overview/media-hero/hero_endframe__fa28q2pr6ree_large.png"
+                  alt="iPad mini"
+                  loading="lazy"
+                />
+                <span class="card-badge">Планшет</span>
+              </div>
+              <div class="card-body">
+                <h3>iPad mini</h3>
+                <p class="card-spec">8.3" · Компактный и мощный</p>
+                <div class="card-bottom">
+                  <span class="price">$499</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Часы -->
+            <article
+              class="card"
+              data-cat="watches"
+              data-title="Apple Watch Ultra 2"
+              data-spec="49 мм · Титан · GPS + Cellular"
+              data-price="799"
+              data-rating="4.9"
+              data-reviews="460"
+            >
+              <div class="card-media dark-studio photo-cover">
+                <img
+                  src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MJVH4ref_AV1?wid=1200&hei=1200&fmt=webp-alpha&qlt=90&.v=QldyWDd0UjRFaFNLSkhuLzV3Y0VFT3QzSTJGOGg4UWF4UzJQNFpwa1BrUkJPdCt2SGpUeG9KcGpXMzkyLzdlaEZsc3VWTFFvdjJKbnM3OVI3eGFaNllEUlZoYnVJRGJ6WEliM1pabmg5WFE&traceId=1"
+                  alt="Apple Watch Ultra 2"
+                  loading="lazy"
+                />
+                <span class="card-badge">Часы</span>
+              </div>
+              <div class="card-body">
+                <h3>Apple Watch Ultra 2</h3>
+                <p class="card-spec">49 мм · Титан · GPS + Cellular</p>
+                <div class="card-bottom">
+                  <span class="price">$799</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-cat="watches"
+              data-title="Apple Watch Series 10"
+              data-spec="46 мм · Тонкий дисплей OLED"
+              data-price="399"
+              data-rating="4.8"
+              data-reviews="624"
+            >
+              <div class="card-media dark-studio photo-cover">
+                <img
+                  src="https://assets.asaxiy.uz/product/items/desktop/2508006c08d9b928eac3a9ebc3338e652024101318204855893t7Dxm5jWcU.webp"
+                  alt="Apple Watch Series 10"
+                  loading="lazy"
+                />
+                <span class="card-badge">Часы</span>
+              </div>
+              <div class="card-body">
+                <h3>Apple Watch Series 10</h3>
+                <p class="card-spec">46 мм · Тонкий дисплей OLED</p>
+                <div class="card-bottom">
+                  <span class="price">$399</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Аудио -->
+            <article
+              class="card"
+              data-cat="audio"
+              data-title="AirPods Max USB-C"
+              data-spec="Пространственное аудио · ANC"
+              data-price="549"
+              data-rating="4.9"
+              data-reviews="530"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://crdms.images.consumerreports.org/f_auto,w_1200/prod/products/cr/models/415551-noise-canceling-wireless-over-ear-on-ear-headphones-apple-airpods-max-usb-c-10040978.png"
+                  alt="AirPods Max USB-C"
+                  loading="lazy"
+                />
+                <span class="card-badge">Аудио</span>
+              </div>
+              <div class="card-body">
+                <h3>AirPods Max USB-C</h3>
+                <p class="card-spec">Пространственное аудио · ANC</p>
+                <div class="card-bottom">
+                  <span class="price">$549</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-cat="audio"
+              data-title="AirPods Pro 2"
+              data-spec="Шумоподавление · MagSafe USB-C"
+              data-price="249"
+              data-rating="4.9"
+              data-reviews="3410"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://cf.value4it.com/share/common/rc/Apple/AirPods_Pro_2/images/chargers_small_2x.png?600003fff910"
+                  alt="AirPods Pro 2"
+                  loading="lazy"
+                />
+                <span class="card-badge">Аудио</span>
+              </div>
+              <div class="card-body">
+                <h3>AirPods Pro 2</h3>
+                <p class="card-spec">Шумоподавление · MagSafe USB-C</p>
+                <div class="card-bottom">
+                  <span class="price">$249</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-cat="audio"
+              data-title="HomePod 2"
+              data-spec="Умная колонка · Hi-Fi звук"
+              data-price="299"
+              data-rating="4.7"
+              data-reviews="190"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR66hgdqaTOLtYVWZ4vrOcB9DVksWAv88U-ZPZxHXNrKg&s"
+                  alt="HomePod 2"
+                  loading="lazy"
+                />
+                <span class="card-badge">Аудио</span>
+              </div>
+              <div class="card-body">
+                <h3>HomePod 2</h3>
+                <p class="card-spec">Умная колонка · Hi-Fi звук</p>
+                <div class="card-bottom">
+                  <span class="price">$299</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Аксессуары -->
+            <article
+              class="card"
+              data-cat="accessories"
+              data-title="Magic Keyboard"
+              data-spec="Touch ID · Подсветка клавиш"
+              data-price="149"
+              data-rating="4.8"
+              data-reviews="415"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/plain/s3://cms/product/0a/78/0a788025f50fe2f953add4cbb0f2aa54/250410160021473266.webp"
+                  alt="Magic Keyboard"
+                  loading="lazy"
+                />
+                <span class="card-badge">Аксессуар</span>
+              </div>
+              <div class="card-body">
+                <h3>Magic Keyboard</h3>
+                <p class="card-spec">Touch ID · Подсветка клавиш</p>
+                <div class="card-bottom">
+                  <span class="price">$149</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-cat="accessories"
+              data-title="Magic Mouse"
+              data-spec="Multi-Touch поверхность · USB-C"
+              data-price="79"
+              data-rating="4.6"
+              data-reviews="780"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/h:900/rt:fill/w:900/plain/s3://cms/product/8f/34/8f34dfd96d2d282d68b179ce7cf38384/260226130009409147.webp"
+                  alt="Magic Mouse"
+                  loading="lazy"
+                />
+                <span class="card-badge">Аксессуар</span>
+              </div>
+              <div class="card-body">
+                <h3>Magic Mouse</h3>
+                <p class="card-spec">Multi-Touch поверхность · USB-C</p>
+                <div class="card-bottom">
+                  <span class="price">$79</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-cat="accessories"
+              data-title="MagSafe Charger Duo"
+              data-spec="Быстрая беспроводная зарядка"
+              data-price="129"
+              data-rating="4.7"
+              data-reviews="265"
+            >
+              <div class="card-media dark-studio">
+                <img
+                  src="https://mcbro.uz/cdn/shop/files/2_ba87b0e3-f9e8-4aad-827d-53d20ad69ab7.png?v=1701180062"
+                  alt="MagSafe Charger Duo"
+                  loading="lazy"
+                />
+                <span class="card-badge">Аксессуар</span>
+              </div>
+              <div class="card-body">
+                <h3>MagSafe Charger Duo</h3>
+                <p class="card-spec">Быстрая беспроводная зарядка</p>
+                <div class="card-bottom">
+                  <span class="price">$129</span>
+                  <button type="button" class="add-to-cart" data-add-quick>
+                    Заказать
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
-        <label for="cart-open" class="btn-primary">Отправить заявку</label>
-        <label for="cart-open" class="cart-clear">Продолжить покупки</label>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>© 2026 AETHER Store</p>
+      </div>
+    </footer>
+
+    <!-- Полноценная карточка товара в стиле Яндекс Маркета -->
+    <div class="product-modal" id="product-modal" aria-hidden="true">
+      <div class="pm-backdrop" id="pm-close-bg"></div>
+      <div class="pm-dialog">
+        <button class="pm-close" id="pm-close" aria-label="Закрыть">✕</button>
+
+        <div class="pm-layout">
+          <div class="pm-gallery dark-studio">
+            <img id="pm-img" src="" alt="" />
+          </div>
+
+          <div class="pm-info">
+            <div class="pm-breadcrumbs">
+              <span>AETHER Store</span> / <span id="pm-cat">Категория</span>
+            </div>
+            <h2 id="pm-title">Название товара</h2>
+            <div class="pm-rating-row">
+              <span class="pm-stars">★★★★★</span>
+              <span class="pm-rating-val" id="pm-rating">4.9</span>
+              <span class="pm-reviews" id="pm-reviews">(100 отзывов)</span>
+            </div>
+
+            <div class="pm-option-group">
+              <div class="pm-option-label">Цвет корпуса</div>
+              <div class="pm-colors">
+                <button
+                  type="button"
+                  class="pm-color active"
+                  style="--c: #1c1c1e"
+                  title="Чёрный титан"
+                ></button>
+                <button
+                  type="button"
+                  class="pm-color"
+                  style="--c: #d2d0cc"
+                  title="Натуральный титан"
+                ></button>
+                <button
+                  type="button"
+                  class="pm-color"
+                  style="--c: #2997ff"
+                  title="Синий"
+                ></button>
+              </div>
+            </div>
+
+            <div class="pm-specs-box">
+              <h3>Коротко о товаре</h3>
+              <ul id="pm-specs-list">
+                <li>
+                  <strong>Основные характеристики:</strong>
+                  <span id="pm-spec-main"></span>
+                </li>
+                <li>
+                  <strong>Гарантия:</strong> 12 месяцев официальной гарантии
+                </li>
+                <li>
+                  <strong>Состояние:</strong> Новый, запечатанная заводская
+                  упаковка
+                </li>
+                <li>
+                  <strong>Комплектация:</strong> Устройство, кабель питания,
+                  документация
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pm-buy-box">
+            <div class="pm-price" id="pm-price">$0</div>
+            <div class="pm-stock">● В наличии на складе</div>
+            <div class="pm-delivery">
+              <div><strong>Доставка курьером</strong> — завтра, бесплат</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</body>
+  </body>
 </html>
