@@ -479,6 +479,11 @@
         font-weight: 800;
       }
 
+      .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
       .cart-clear {
         border: 1px solid var(--border);
         background: #202027;
@@ -1409,7 +1414,6 @@
         measurementId: "G-7XR5J0CHZK",
       };
 
-      // Единственный администратор
       const ADMIN_EMAIL = "a8208182@gmail.com";
 
       const app = initializeApp(firebaseConfig);
@@ -1419,7 +1423,7 @@
       const googleProvider = new GoogleAuthProvider();
       googleProvider.setCustomParameters({ prompt: "select_account" });
 
-      /* ТОВАРЫ */
+      /* КАТАЛОГ */
 
       const products = [
         {
@@ -1786,9 +1790,8 @@
 
       /* СОСТОЯНИЕ */
 
-      let cart = JSON.parse(localStorage.getItem("aether_cart") || "[]");
-      let selectedProduct = null;
       let currentUser = null;
+      let selectedProduct = null;
 
       let stopUserMessages = null;
       let stopAdminOrders = null;
@@ -1829,6 +1832,42 @@
 
         document.body.style.overflow = opened ? "hidden" : "";
       }
+
+      /* КОРЗИНА: ЗАГРУЗКА И ПРОВЕРКА СТАРЫХ ДАННЫХ */
+
+      function loadCart() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("aether_cart") || "[]");
+
+          if (!Array.isArray(saved)) return [];
+
+          return saved
+            .map((item) => {
+              if (!item || typeof item !== "object") return null;
+
+              const id = Number(item.id ?? item.productId);
+              const product = products.find((p) => p.id === id);
+              const quantity = Number(item.quantity ?? 1);
+
+              if (!product || !Number.isSafeInteger(quantity) || quantity < 1) {
+                return null;
+              }
+
+              return {
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                quantity: quantity,
+              };
+            })
+            .filter(Boolean);
+        } catch (error) {
+          console.error("Cart loading error:", error);
+          return [];
+        }
+      }
+
+      let cart = loadCart();
 
       /* GOOGLE ВХОД */
 
@@ -1876,12 +1915,12 @@
           ? "Выйти из аккаунта"
           : "Войти через Google";
 
-        const isAdmin =
+        const adminAccess =
           user && user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
-        adminButton.classList.toggle("hidden", !isAdmin);
+        adminButton.classList.toggle("hidden", !adminAccess);
 
-        if (!isAdmin) {
+        if (!adminAccess) {
           stopAdminOrders?.();
           stopAdminChats?.();
           stopAdminMessages?.();
@@ -2021,7 +2060,12 @@
         if (existing) {
           existing.quantity++;
         } else {
-          cart.push({ ...product, quantity: 1 });
+          cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            quantity: 1,
+          });
         }
 
         saveCart();
@@ -2042,7 +2086,11 @@
         }
 
         cart.forEach((item) => {
-          total += item.price * item.quantity;
+          const product = products.find((p) => p.id === Number(item.id));
+
+          if (!product) return;
+
+          total += product.price * item.quantity;
           count += item.quantity;
 
           const row = document.createElement("div");
@@ -2052,10 +2100,10 @@
           info.className = "cart-item-info";
 
           const name = document.createElement("strong");
-          name.textContent = item.name;
+          name.textContent = product.name;
 
           const price = document.createElement("small");
-          price.textContent = money(item.price);
+          price.textContent = money(product.price);
 
           const controls = document.createElement("div");
           controls.className = "cart-controls";
@@ -2063,7 +2111,7 @@
           const minus = document.createElement("button");
           minus.type = "button";
           minus.textContent = "−";
-          minus.addEventListener("click", () => changeQuantity(item.id, -1));
+          minus.addEventListener("click", () => changeQuantity(product.id, -1));
 
           const quantity = document.createElement("span");
           quantity.textContent = item.quantity;
@@ -2071,7 +2119,7 @@
           const plus = document.createElement("button");
           plus.type = "button";
           plus.textContent = "+";
-          plus.addEventListener("click", () => changeQuantity(item.id, 1));
+          plus.addEventListener("click", () => changeQuantity(product.id, 1));
 
           controls.append(minus, quantity, plus);
           info.append(name, price, controls);
@@ -2080,7 +2128,7 @@
           remove.className = "cart-delete";
           remove.type = "button";
           remove.textContent = "Удалить";
-          remove.addEventListener("click", () => removeFromCart(item.id));
+          remove.addEventListener("click", () => removeFromCart(product.id));
 
           row.append(info, remove);
           items.appendChild(row);
@@ -2091,20 +2139,20 @@
       }
 
       function changeQuantity(id, change) {
-        const item = cart.find((p) => p.id === id);
+        const item = cart.find((p) => p.id === Number(id));
         if (!item) return;
 
         item.quantity += change;
 
         if (item.quantity <= 0) {
-          cart = cart.filter((p) => p.id !== id);
+          cart = cart.filter((p) => p.id !== Number(id));
         }
 
         saveCart();
       }
 
       function removeFromCart(id) {
-        cart = cart.filter((item) => item.id !== id);
+        cart = cart.filter((item) => item.id !== Number(id));
         saveCart();
       }
 
@@ -2138,7 +2186,7 @@
         .getElementById("clear-cart")
         .addEventListener("click", clearCart);
 
-      /* СОХРАНЕНИЕ ЗАКАЗА В FIREBASE */
+      /* ОФОРМЛЕНИЕ ЗАКАЗА — ИСПРАВЛЕННАЯ ВЕРСИЯ */
 
       document
         .getElementById("checkout-form")
@@ -2168,54 +2216,97 @@
             if (!user) return;
           }
 
-          const orderItems = cart.map((item) => ({
-            id: item.id,
-            name: item.name,
-            price: item.price,
-            quantity: item.quantity,
-          }));
+          /*
+    ВАЖНО:
+    Не используем старые объекты из localStorage
+    как готовые данные заказа.
+    Каждый товар заново берётся из каталога products.
+  */
 
-          const total = cart.reduce(
+          const orderItems = [];
+
+          for (const item of cart) {
+            const id = Number(item.id ?? item.productId);
+            const product = products.find((p) => p.id === id);
+            const quantity = Number(item.quantity ?? 1);
+
+            if (!product) {
+              alert(
+                "Один из товаров больше не найден в каталоге. Очисти корзину и добавь товары заново.",
+              );
+              return;
+            }
+
+            if (!Number.isSafeInteger(quantity) || quantity < 1) {
+              alert(
+                "Обнаружено неправильное количество товара. Удали его из корзины и добавь заново.",
+              );
+              return;
+            }
+
+            if (
+              typeof product.name !== "string" ||
+              typeof product.price !== "number" ||
+              !Number.isFinite(product.price)
+            ) {
+              alert("Ошибка данных товара: " + product.name);
+              return;
+            }
+
+            orderItems.push({
+              id: product.id,
+              name: product.name,
+              price: product.price,
+              quantity: quantity,
+            });
+          }
+
+          if (orderItems.length === 0) {
+            alert("Корзина пуста или содержит некорректные товары.");
+            return;
+          }
+
+          const total = orderItems.reduce(
             (sum, item) => sum + item.price * item.quantity,
             0,
           );
+
+          const orderData = {
+            uid: user.uid,
+            email: user.email || "",
+            customerName: name,
+            phone: phone,
+            items: orderItems,
+            total: total,
+            currency: "USD",
+            status: "Новый",
+            createdAt: serverTimestamp(),
+          };
 
           const button = document.getElementById("checkout-button");
           button.disabled = true;
           button.textContent = "Отправка...";
 
           try {
-            await addDoc(collection(db, "orders"), {
-              uid: user.uid,
-              email: user.email || "",
-              customerName: name,
-              phone: phone,
-              items: orderItems,
-              total: total,
-              currency: "USD",
-              status: "Новый",
-              createdAt: serverTimestamp(),
-            });
+            await addDoc(collection(db, "orders"), orderData);
 
             cart = [];
             saveCart();
+
             event.target.reset();
             closeCart();
 
             alert("Заказ успешно отправлен! Спасибо за покупку.");
           } catch (error) {
             console.error("Order error:", error);
-            alert(
-              "Не удалось отправить заказ. Проверь правила Firestore.\n" +
-                error.message,
-            );
+            alert("Не удалось отправить заказ: " + error.message);
           } finally {
             button.disabled = false;
             button.textContent = "Оформить заказ";
           }
         });
 
-      /* ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ЧАТА */
+      /* ЧАТ: ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ */
 
       function formatTime(timestamp) {
         if (!timestamp?.toDate) return "";
@@ -2244,6 +2335,7 @@
               : message.senderRole === "user";
 
           const bubble = document.createElement("div");
+
           bubble.className =
             viewer === "admin"
               ? "admin-chat-message" + (mine ? " mine" : "")
@@ -2253,6 +2345,7 @@
           text.textContent = message.text || "";
 
           const meta = document.createElement("small");
+
           meta.textContent =
             (message.senderRole === "admin" ? "Поддержка" : "Клиент") +
             " · " +
@@ -2280,6 +2373,7 @@
 
       function closeSupport() {
         supportWindow.classList.remove("open");
+
         stopUserMessages?.();
         stopUserMessages = null;
       }
@@ -2312,6 +2406,7 @@
           },
           (error) => {
             console.error("User chat error:", error);
+
             document.getElementById("support-messages").innerHTML =
               '<p class="admin-empty">Не удалось загрузить сообщения. Проверь Firestore Rules.</p>';
           },
@@ -2362,10 +2457,7 @@
             input.value = "";
           } catch (error) {
             console.error("Support send error:", error);
-            alert(
-              "Не удалось отправить сообщение. Проверь Firestore Rules.\n" +
-                error.message,
-            );
+            alert("Не удалось отправить сообщение: " + error.message);
           } finally {
             input.disabled = false;
             input.focus();
@@ -2477,10 +2569,10 @@
                 ? order.createdAt.toDate().toLocaleString("ru-RU")
                 : "Дата не указана";
 
-              const items = (order.items || [])
+              const items = (Array.isArray(order.items) ? order.items : [])
                 .map(
                   (item) =>
-                    `${item.name} × ${item.quantity} — ${money(item.price * item.quantity)}`,
+                    `${item.name} × ${item.quantity} — ${money(Number(item.price) * Number(item.quantity))}`,
                 )
                 .join("\n");
 
@@ -2501,7 +2593,7 @@
                 items +
                 "\n" +
                 "Итого: " +
-                money(order.total || 0);
+                money(Number(order.total) || 0);
 
               details.style.whiteSpace = "pre-line";
 
@@ -2539,6 +2631,7 @@
           },
           (error) => {
             console.error("Admin orders error:", error);
+
             document.getElementById("admin-orders-list").innerHTML =
               '<p class="admin-empty">Ошибка загрузки заказов. Проверь Firestore Rules.</p>';
           },
@@ -2606,6 +2699,7 @@
           },
           (error) => {
             console.error("Admin chats error:", error);
+
             list.innerHTML =
               '<p class="admin-empty">Ошибка загрузки чатов. Проверь Firestore Rules.</p>';
           },
@@ -2633,6 +2727,7 @@
           },
           (error) => {
             console.error("Admin messages error:", error);
+
             document.getElementById("admin-chat-messages").innerHTML =
               '<p class="admin-empty">Не удалось загрузить сообщения.</p>';
           },
@@ -2686,7 +2781,7 @@
             input.value = "";
           } catch (error) {
             console.error(error);
-            alert("Не удалось отправить ответ. Проверь Firestore Rules.");
+            alert("Не удалось отправить ответ: " + error.message);
           } finally {
             input.disabled = false;
             input.focus();
