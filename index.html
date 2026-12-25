@@ -2,1019 +2,1429 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AETHER Store</title>
+
     <style>
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
+
       :root {
         --bg: #050507;
         --surface: #14141b;
-        --card: #17171f;
-        --border: rgba(255, 255, 255, 0.1);
-        --text: #f5f5f7;
-        --muted: #9999a5;
-        --blue: #2997ff;
+        --surface2: #1b1b25;
+        --text: #ffffff;
+        --muted: #9999aa;
+        --line: rgba(255, 255, 255, 0.09);
+        --accent: #795cff;
+        --accent2: #3986ff;
+        --danger: #ff5263;
+        --success: #36c98f;
+        --shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
       }
+
       body {
-        font-family: Arial, sans-serif;
-        background: radial-gradient(circle at 50% 0, #171d2c, #050507 55%);
-        color: var(--text);
         min-height: 100vh;
+        color: var(--text);
+        background:
+          radial-gradient(
+            ellipse at 50% -15%,
+            rgba(91, 67, 190, 0.2),
+            transparent 45%
+          ),
+          radial-gradient(
+            ellipse at 100% 40%,
+            rgba(37, 95, 180, 0.08),
+            transparent 35%
+          ),
+          var(--bg);
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        transition:
+          background 0.25s,
+          color 0.25s;
       }
+
+      body.light-theme {
+        --bg: #f4f5fa;
+        --surface: #ffffff;
+        --surface2: #f0f1f7;
+        --text: #171722;
+        --muted: #737387;
+        --line: rgba(20, 20, 40, 0.1);
+        --shadow: 0 20px 70px rgba(30, 30, 60, 0.12);
+        background:
+          radial-gradient(
+            ellipse at 50% -15%,
+            rgba(121, 92, 255, 0.1),
+            transparent 45%
+          ),
+          #f4f5fa;
+      }
+
       button,
       input,
       textarea,
       select {
         font: inherit;
       }
+
       button {
         cursor: pointer;
+        border: none;
       }
+
       .container {
-        max-width: 1220px;
-        margin: auto;
-        padding: 0 22px;
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
       }
+
+      /* HEADER */
+
       .header {
         position: sticky;
         top: 0;
-        z-index: 20;
-        background: rgba(10, 10, 14, 0.94);
-        backdrop-filter: blur(20px);
-        border-bottom: 1px solid var(--border);
+        z-index: 50;
+        background: rgba(5, 5, 7, 0.78);
+        backdrop-filter: blur(22px);
+        border-bottom: 1px solid var(--line);
       }
+
+      body.light-theme .header {
+        background: rgba(255, 255, 255, 0.82);
+      }
+
       .header-inner {
-        min-height: 72px;
+        height: 78px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        flex-wrap: wrap;
-        padding-top: 8px;
-        padding-bottom: 8px;
+        gap: 20px;
       }
+
       .logo {
         display: flex;
         align-items: center;
-        gap: 10px;
-        color: white;
+        gap: 11px;
+        color: var(--text);
         text-decoration: none;
         font-size: 21px;
-        font-weight: 800;
+        font-weight: 850;
+        letter-spacing: 1.5px;
       }
+
       .logo-icon {
-        width: 36px;
-        height: 36px;
+        width: 39px;
+        height: 39px;
+        border-radius: 13px;
         display: grid;
         place-items: center;
-        border-radius: 11px;
-        background: linear-gradient(135deg, #2997ff, #7658db);
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: white;
+        font-size: 20px;
+        box-shadow: 0 5px 25px rgba(121, 92, 255, 0.35);
       }
+
       .header-actions {
         display: flex;
-        gap: 8px;
         align-items: center;
-        flex-wrap: wrap;
+        gap: 9px;
       }
-      .header-action,
+
+      .header-action {
+        min-height: 41px;
+        padding: 0 14px;
+        border-radius: 13px;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--line);
+        transition: 0.2s;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .header-action:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
       .cart-toggle {
-        border: 1px solid var(--border);
-        border-radius: 25px;
-        padding: 11px 14px;
-        background: #202027;
-        color: white;
-        font-weight: 700;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
       }
-      .cart-toggle {
-        background: white;
-        color: #08080a;
-      }
+
       .cart-count {
-        background: #2997ff;
-        color: white;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
         border-radius: 20px;
-        padding: 3px 8px;
-        font-size: 12px;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: white;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        font-weight: 800;
       }
+
+      /* HERO */
+
       .hero {
         text-align: center;
-        padding: 75px 0 35px;
+        padding: 94px 15px 66px;
       }
+
       .hero-eyebrow {
-        display: inline-block;
-        color: #2997ff;
-        background: #2997ff19;
-        border: 1px solid #2997ff55;
-        border-radius: 30px;
-        padding: 8px 17px;
-        font-size: 13px;
-        margin-bottom: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 15px;
+        border: 1px solid rgba(121, 92, 255, 0.35);
+        background: rgba(121, 92, 255, 0.09);
+        border-radius: 50px;
+        color: #b7aaff;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 1px;
+        margin-bottom: 25px;
       }
+
       .hero h1 {
-        font-size: clamp(36px, 6vw, 62px);
-        letter-spacing: -2px;
-        margin-bottom: 15px;
+        font-size: clamp(43px, 7vw, 76px);
+        line-height: 1.05;
+        letter-spacing: -3px;
+        font-weight: 900;
+        margin-bottom: 22px;
       }
+
       .hero h1 span {
-        background: linear-gradient(90deg, #2997ff, #a78bfa, #38bdf8);
+        background: linear-gradient(100deg, #a18cff, #579aff, #a18cff);
+        -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
       }
+
       .hero p {
+        max-width: 570px;
+        margin: 0 auto;
+        font-size: 16px;
         color: var(--muted);
-        max-width: 600px;
-        margin: auto;
         line-height: 1.7;
       }
+
+      /* CATEGORIES */
+
       .categories {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 11px;
-        margin: 35px 0 45px;
+        gap: 10px;
+        margin-bottom: 43px;
       }
+
       .cat-btn {
-        min-width: 105px;
-        padding: 14px;
-        border: 1px solid var(--border);
-        background: #ffffff08;
-        color: #aaa;
-        border-radius: 15px;
+        padding: 12px 20px;
+        background: var(--surface);
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 700;
         transition: 0.2s;
       }
+
       .cat-btn:hover,
       .cat-btn.active {
-        background: #2997ff25;
-        border-color: #2997ff;
         color: white;
-        transform: translateY(-2px);
+        background: linear-gradient(110deg, var(--accent), var(--accent2));
+        border-color: transparent;
+        box-shadow: 0 5px 22px rgba(121, 92, 255, 0.2);
       }
+
+      /* CATALOG */
+
       .catalog {
-        padding-bottom: 80px;
+        padding-bottom: 100px;
       }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-        gap: 22px;
-      }
-      .card {
-        background: linear-gradient(145deg, #191922, #101015);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        overflow: hidden;
-        transition: 0.25s;
-        cursor: pointer;
-      }
-      .card:hover {
-        transform: translateY(-5px);
-        border-color: #2997ff88;
-        box-shadow: 0 15px 40px #0006;
-      }
-      .card-media {
-        height: 245px;
-        background: radial-gradient(circle, #292936, #111115);
+
+      .section-heading {
         display: flex;
         align-items: center;
-        justify-content: center;
-        padding: 18px;
-        position: relative;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 25px;
       }
+
+      .section-heading h2 {
+        font-size: 26px;
+        letter-spacing: -0.7px;
+      }
+
+      .section-heading span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .card {
+        overflow: hidden;
+        position: relative;
+        background: linear-gradient(
+          145deg,
+          var(--surface),
+          rgba(20, 20, 27, 0.78)
+        );
+        border: 1px solid var(--line);
+        border-radius: 23px;
+        transition:
+          transform 0.25s,
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+
+      .card:hover {
+        transform: translateY(-7px);
+        border-color: rgba(121, 92, 255, 0.45);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+      }
+
+      .card-media {
+        height: 245px;
+        position: relative;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(
+            circle at 50% 55%,
+            rgba(121, 92, 255, 0.14),
+            transparent 56%
+          ),
+          var(--surface2);
+        padding: 20px;
+      }
+
       .card-media img {
         width: 100%;
         height: 100%;
         object-fit: contain;
-        display: block;
+        transition: transform 0.35s;
       }
+
+      .card:hover .card-media img {
+        transform: scale(1.06);
+      }
+
       .card-badge {
         position: absolute;
-        top: 13px;
-        left: 13px;
-        background: #000a;
-        border: 1px solid var(--border);
-        padding: 6px 10px;
-        border-radius: 20px;
-        font-size: 11px;
+        left: 15px;
+        top: 15px;
+        padding: 7px 11px;
+        background: rgba(121, 92, 255, 0.18);
+        color: #c6baff;
+        border: 1px solid rgba(121, 92, 255, 0.28);
+        font-size: 10px;
+        font-weight: 800;
+        border-radius: 50px;
       }
+
       .card-body {
-        padding: 18px;
+        padding: 20px;
       }
+
       .card-body h3 {
         font-size: 17px;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
       }
+
       .card-spec {
-        font-size: 13px;
         color: var(--muted);
-        min-height: 36px;
+        font-size: 12px;
+        min-height: 34px;
         line-height: 1.5;
       }
+
       .card-bottom {
+        margin-top: 20px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-top: 15px;
-        gap: 8px;
+        gap: 12px;
       }
+
       .price {
-        font-size: 19px;
-        font-weight: 800;
+        font-size: 18px;
+        font-weight: 850;
+        line-height: 1.4;
       }
+
+      .price small {
+        display: block;
+        font-size: 10px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
       .add-to-cart {
-        background: #2997ff;
-        border: 0;
+        padding: 11px 15px;
         color: white;
-        border-radius: 10px;
-        padding: 10px 14px;
+        background: linear-gradient(110deg, var(--accent), var(--accent2));
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 750;
+        transition: 0.2s;
+      }
+
+      .add-to-cart:hover {
+        transform: scale(1.04);
+        box-shadow: 0 6px 20px rgba(121, 92, 255, 0.3);
+      }
+
+      .details-btn {
+        width: 100%;
+        margin-top: 12px;
+        padding: 10px;
+        border-radius: 11px;
+        color: var(--muted);
+        background: var(--surface2);
+        border: 1px solid var(--line);
+        font-size: 12px;
         font-weight: 700;
       }
+
+      .details-btn:hover {
+        color: var(--text);
+        border-color: var(--accent);
+      }
+
+      /* FOOTER */
+
       .footer {
-        border-top: 1px solid var(--border);
-        padding: 30px;
+        padding: 33px 0;
+        border-top: 1px solid var(--line);
         color: var(--muted);
         text-align: center;
+        font-size: 12px;
       }
+
+      .footer strong {
+        color: var(--text);
+      }
+
+      /* COMMON MODALS */
+
       .cart-modal,
       .product-modal,
       .extra-modal {
-        display: none;
         position: fixed;
         inset: 0;
         z-index: 100;
+        display: none;
       }
-      .cart-modal.open {
+
+      .cart-modal.open,
+      .product-modal.open,
+      .extra-modal.open {
         display: block;
       }
+
       .cart-backdrop,
       .pm-backdrop {
         position: absolute;
         inset: 0;
-        background: #000b;
+        background: rgba(0, 0, 0, 0.72);
         backdrop-filter: blur(5px);
       }
+
       .cart-content {
         position: absolute;
         right: 0;
         top: 0;
         height: 100%;
-        width: 480px;
-        max-width: 100%;
-        background: #101014;
-        border-left: 1px solid var(--border);
-        padding: 25px;
-        overflow: auto;
-      }
-      .cart-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-bottom: 18px;
-        border-bottom: 1px solid var(--border);
-      }
-      .cart-close,
-      .pm-close {
-        border: 1px solid var(--border);
-        background: #25252d;
-        color: white;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        font-size: 22px;
-      }
-      .cart-items {
-        padding: 18px 0;
+        width: min(490px, 100%);
+        padding: 27px;
+        background: var(--surface);
+        border-left: 1px solid var(--line);
+        box-shadow: var(--shadow);
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        animation: slideIn 0.25s ease;
       }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .cart-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cart-header h2 {
+        font-size: 22px;
+      }
+
+      .cart-close,
+      .pm-close,
+      .extra-close {
+        width: 37px;
+        height: 37px;
+        border-radius: 12px;
+        background: var(--surface2);
+        color: var(--text);
+        font-size: 19px;
+      }
+
+      .cart-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 17px 0;
+      }
+
       .cart-empty {
         text-align: center;
         color: var(--muted);
-        padding: 35px;
+        padding: 60px 10px;
+        line-height: 1.7;
       }
+
       .cart-item {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        gap: 12px;
-        padding: 14px;
-        background: #1c1c24;
-        border: 1px solid var(--border);
-        border-radius: 13px;
+        gap: 13px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
       }
+
+      .cart-item-image {
+        width: 65px;
+        height: 65px;
+        border-radius: 13px;
+        object-fit: contain;
+        background: var(--surface2);
+        padding: 6px;
+      }
+
+      .cart-item-info {
+        flex: 1;
+        min-width: 0;
+      }
+
       .cart-item-info strong {
         display: block;
+        font-size: 13px;
+        margin-bottom: 6px;
       }
+
       .cart-item-info small {
-        display: block;
-        color: #aaa;
-        margin-top: 5px;
+        color: var(--muted);
+        font-size: 11px;
       }
+
       .cart-controls {
         display: flex;
         align-items: center;
-        gap: 10px;
-        margin-top: 10px;
+        gap: 8px;
+        margin-top: 9px;
       }
+
       .cart-controls button {
-        width: 27px;
-        height: 27px;
-        background: #30303a;
-        color: white;
-        border: 0;
+        width: 25px;
+        height: 25px;
+        background: var(--surface2);
+        color: var(--text);
         border-radius: 7px;
       }
-      .cart-delete {
-        background: none;
-        border: 0;
-        color: #ff7777;
+
+      .cart-controls span {
+        font-size: 12px;
+        font-weight: 750;
       }
+
+      .cart-delete {
+        background: transparent;
+        color: var(--danger);
+        padding: 5px;
+        font-size: 18px;
+      }
+
       .cart-total-row {
         display: flex;
         justify-content: space-between;
-        padding: 18px 0;
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-        font-size: 20px;
-        font-weight: bold;
-        margin-bottom: 18px;
+        padding: 17px 0;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
       }
+
+      .cart-total-row strong {
+        font-size: 19px;
+      }
+
       .cart-body-info {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+        display: grid;
+        gap: 10px;
       }
+
       .cart-note {
-        font-size: 13px;
         color: var(--muted);
+        font-size: 11px;
         line-height: 1.5;
+        margin-bottom: 4px;
       }
+
+      .order-field {
+        margin-bottom: 10px;
+      }
+
+      .order-field label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
       .order-field input {
         width: 100%;
-        display: block;
-        margin-top: 7px;
-        padding: 13px;
-        background: #20202a;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        color: white;
+        padding: 13px 14px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: var(--surface2);
+        color: var(--text);
+        outline: none;
       }
+
+      .order-field input:focus {
+        border-color: var(--accent);
+      }
+
       .btn-primary {
         width: 100%;
-        border: 0;
-        background: linear-gradient(135deg, #2997ff, #147ce5);
-        color: white;
+        padding: 14px;
         border-radius: 12px;
-        padding: 15px;
-        font-weight: bold;
+        color: white;
+        background: linear-gradient(110deg, var(--accent), var(--accent2));
+        font-weight: 800;
+        transition: 0.2s;
       }
+
+      .btn-primary:hover {
+        filter: brightness(1.12);
+        transform: translateY(-1px);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+      }
+
       .cart-clear {
-        border: 1px solid var(--border);
-        background: #202027;
-        color: white;
-        border-radius: 12px;
-        padding: 13px;
+        width: 100%;
+        padding: 11px;
+        color: var(--danger);
+        background: transparent;
+        font-size: 12px;
+        margin-top: 9px;
       }
-      .product-modal.open {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 15px;
-      }
+
+      /* PRODUCT DETAILS */
+
       .pm-dialog {
-        position: relative;
-        z-index: 1;
-        width: 950px;
-        max-width: 100%;
-        max-height: 92vh;
-        overflow: auto;
-        background: #14141b;
-        border: 1px solid var(--border);
-        border-radius: 22px;
-        padding: 25px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(900px, calc(100% - 30px));
+        max-height: 90vh;
+        overflow-y: auto;
+        border-radius: 25px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        padding: 30px;
       }
+
       .pm-close {
         position: absolute;
-        right: 15px;
-        top: 15px;
-        z-index: 3;
+        right: 18px;
+        top: 18px;
+        z-index: 5;
       }
+
       .pm-layout {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 22px;
+        gap: 35px;
       }
+
       .pm-gallery {
-        height: 340px;
-        background: radial-gradient(circle, #292936, #101014);
-        border-radius: 17px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        min-height: 340px;
+        background: var(--surface2);
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
         padding: 20px;
-        overflow: hidden;
       }
+
       .pm-gallery img {
         width: 100%;
-        height: 100%;
+        height: 300px;
         object-fit: contain;
-        display: block;
       }
+
       .pm-breadcrumbs {
-        color: #999;
+        color: var(--muted);
+        font-size: 11px;
+        margin: 10px 0 18px;
+      }
+
+      .pm-info h2 {
+        font-size: 29px;
+        margin-bottom: 13px;
+        padding-right: 30px;
+      }
+
+      .pm-rating-row {
+        color: #ffca62;
+        margin-bottom: 15px;
+        font-size: 13px;
+      }
+
+      .pm-specs-box {
+        margin-top: 22px;
+        padding: 17px;
+        border-radius: 15px;
+        background: var(--surface2);
+      }
+
+      .pm-specs-box h3 {
         font-size: 13px;
         margin-bottom: 12px;
       }
-      .pm-info h2 {
-        font-size: 27px;
-        margin-bottom: 15px;
-        padding-right: 35px;
-      }
-      .pm-rating-row {
-        font-size: 14px;
-        margin-bottom: 17px;
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      .pm-stars,
-      .review-stars {
-        color: #ffc44d;
-      }
-      .pm-specs-box,
-      .pm-buy-box,
-      .pm-comments {
-        background: #1d1d25;
-        border: 1px solid var(--border);
-        border-radius: 15px;
-        padding: 17px;
-      }
-      .pm-specs-box h3,
-      .pm-comments h3 {
-        margin-bottom: 12px;
-      }
+
       .pm-specs-box ul {
         list-style: none;
       }
+
       .pm-specs-box li {
-        padding: 9px 0;
-        border-bottom: 1px solid var(--border);
-        font-size: 13px;
-        color: #bbb;
+        color: var(--muted);
+        font-size: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
       }
+
       .pm-specs-box li:last-child {
-        border: 0;
+        border-bottom: 0;
       }
+
       .pm-buy-box {
-        grid-column: 1/-1;
+        margin-top: 20px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
       }
+
       .pm-price {
-        font-size: 29px;
-        font-weight: 800;
+        font-size: 25px;
+        font-weight: 850;
         margin-bottom: 8px;
       }
+
       .pm-stock {
-        color: #4bd58a;
-        font-size: 13px;
-      }
-      .pm-buy-button {
-        margin-top: 14px;
-        width: 100%;
-        padding: 14px;
-        border: 0;
-        background: #2997ff;
-        color: white;
-        border-radius: 10px;
-        font-weight: bold;
-      }
-      .pm-comments {
-        margin-top: 18px;
-      }
-      .review-entry {
-        padding: 15px;
-        margin-top: 10px;
-        background: #262630;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-      }
-      .review-entry p {
-        color: #c3c3cd;
-        font-size: 14px;
-        line-height: 1.6;
-        margin-top: 7px;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-      }
-      .review-meta {
-        font-size: 12px;
-        color: #999;
-        margin-top: 5px;
-      }
-      .review-form {
-        margin-top: 18px;
-        padding: 16px;
-        background: #15151c;
-        border: 1px solid var(--border);
-        border-radius: 13px;
-      }
-      .review-form input,
-      .review-form textarea,
-      .review-form select {
-        width: 100%;
-        padding: 12px;
-        margin-top: 9px;
-        background: #24242e;
-        color: white;
-        border: 1px solid var(--border);
-        border-radius: 9px;
-      }
-      .review-form button {
-        margin-top: 10px;
-        padding: 12px 18px;
-        background: #2997ff;
-        color: white;
-        border: 0;
-        border-radius: 9px;
-        font-weight: bold;
-      }
-      .extra-modal.open {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #000c;
-        padding: 15px;
-      }
-      .extra-box {
-        width: 850px;
-        max-width: 100%;
-        max-height: 90vh;
-        overflow: auto;
-        padding: 24px;
-        background: #15151d;
-        color: white;
-        border: 1px solid var(--border);
-        border-radius: 18px;
-      }
-      .extra-box h2 {
+        color: var(--success);
+        font-size: 11px;
         margin-bottom: 15px;
       }
-      .extra-close {
-        float: right;
-        background: #333;
+
+      .pm-buy-button {
+        width: 100%;
+        padding: 13px;
+        background: linear-gradient(110deg, var(--accent), var(--accent2));
         color: white;
-        border: 0;
-        border-radius: 8px;
-        padding: 9px;
+        border-radius: 11px;
+        font-weight: 800;
       }
-      .order-entry,
-      .chat-entry {
-        padding: 14px 0;
-        border-top: 1px solid var(--border);
-        overflow-wrap: anywhere;
+
+      /* ADMIN */
+
+      .extra-modal {
+        z-index: 120;
       }
-      .order-entry p,
-      .chat-entry p {
-        color: #aaa;
-        font-size: 13px;
-        line-height: 1.7;
-        margin-top: 6px;
-        white-space: pre-wrap;
+
+      .extra-box {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(950px, calc(100% - 30px));
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 28px;
+        border-radius: 22px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
       }
+
+      .extra-box h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .extra-close {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+      }
+
       .admin-tabs {
         display: flex;
         gap: 8px;
         flex-wrap: wrap;
-        margin: 15px 0;
+        margin-bottom: 20px;
       }
+
       .admin-tabs button {
-        background: #282832;
-        color: white;
-        border: 1px solid var(--border);
-        border-radius: 9px;
-        padding: 10px 14px;
+        padding: 11px 16px;
+        background: var(--surface2);
+        color: var(--muted);
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 700;
       }
+
       .admin-tabs button.active {
-        background: #2997ff;
-      }
-      .admin-chat-list {
-        display: grid;
-        grid-template-columns: 220px 1fr;
-        gap: 15px;
-        min-height: 300px;
-      }
-      .admin-chat-users {
-        border-right: 1px solid var(--border);
-        padding-right: 10px;
-      }
-      .admin-chat-users button {
-        display: block;
-        width: 100%;
-        text-align: left;
-        padding: 12px;
-        margin-bottom: 7px;
-        background: #24242d;
         color: white;
-        border: 1px solid var(--border);
-        border-radius: 9px;
+        background: linear-gradient(110deg, var(--accent), var(--accent2));
       }
-      .chat-messages {
-        height: 300px;
-        overflow: auto;
+
+      .order-entry,
+      .chat-entry {
+        padding: 17px;
+        border: 1px solid var(--line);
+        background: var(--surface2);
+        border-radius: 14px;
+        margin-bottom: 12px;
+      }
+
+      .order-entry p,
+      .chat-entry p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+        margin-top: 5px;
+      }
+
+      .order-entry select {
+        margin-top: 12px;
+        padding: 9px;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .admin-chat-layout {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 15px;
+        min-height: 320px;
+      }
+
+      .admin-chat-users {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        max-height: 410px;
+        overflow-y: auto;
+      }
+
+      .admin-chat-users button {
+        text-align: left;
+        padding: 13px;
+        border-radius: 10px;
+        background: var(--surface2);
+        color: var(--text);
+        font-size: 12px;
+      }
+
+      .admin-chat-users button.active {
+        border: 1px solid var(--accent);
+      }
+
+      .admin-chat-area {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        background: var(--surface2);
+        border-radius: 14px;
         padding: 12px;
-        background: #101016;
-        border-radius: 12px;
-        margin: 10px 0;
       }
+
+      .chat-messages {
+        flex: 1;
+        min-height: 220px;
+        max-height: 330px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding: 8px 0;
+      }
+
       .chat-message {
+        align-self: flex-start;
         max-width: 85%;
-        padding: 10px 13px;
-        margin: 8px 0;
+        background: var(--surface);
+        padding: 10px 12px;
         border-radius: 12px;
-        background: #282832;
+        font-size: 12px;
+        line-height: 1.5;
         overflow-wrap: anywhere;
       }
+
       .chat-message.mine {
-        margin-left: auto;
-        background: #176fc0;
+        align-self: flex-end;
+        background: rgba(121, 92, 255, 0.25);
       }
+
       .chat-message small {
         display: block;
-        color: #ddd;
-        font-size: 10px;
-        margin-bottom: 5px;
+        color: var(--muted);
+        font-size: 9px;
+        margin-top: 5px;
       }
+
       .chat-compose {
         display: flex;
         gap: 8px;
       }
+
       .chat-compose input {
-        min-width: 0;
         flex: 1;
-        padding: 12px;
-        background: #24242d;
-        color: white;
-        border: 1px solid var(--border);
+        min-width: 0;
+        border: 1px solid var(--line);
         border-radius: 10px;
+        padding: 11px;
+        background: var(--surface);
+        color: var(--text);
+        outline: none;
       }
+
       .chat-compose button {
-        padding: 12px;
-        background: #2997ff;
+        padding: 0 15px;
         color: white;
-        border: 0;
+        background: linear-gradient(110deg, var(--accent), var(--accent2));
         border-radius: 10px;
+        font-weight: 750;
       }
+
+      /* CUSTOMER SUPPORT */
+
       #support-launch {
         position: fixed;
-        right: 22px;
-        bottom: 22px;
-        z-index: 150;
-        width: 60px;
-        height: 60px;
-        border: 0;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #2997ff, #7658db);
+        right: 25px;
+        bottom: 25px;
+        width: 58px;
+        height: 58px;
+        border-radius: 19px;
         color: white;
-        font-size: 25px;
-        box-shadow: 0 8px 30px #0008;
+        font-size: 23px;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        box-shadow: 0 8px 30px rgba(121, 92, 255, 0.38);
+        z-index: 80;
       }
+
       #support-window {
         display: none;
         position: fixed;
-        right: 22px;
+        right: 25px;
         bottom: 95px;
-        z-index: 150;
-        width: 350px;
-        max-width: calc(100vw - 30px);
-        height: 450px;
-        max-height: 70vh;
-        background: #15151e;
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        box-shadow: 0 15px 50px #0009;
+        width: min(360px, calc(100% - 30px));
+        height: 460px;
+        z-index: 80;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        box-shadow: var(--shadow);
         overflow: hidden;
-      }
-      #support-window.open {
-        display: flex;
         flex-direction: column;
       }
+
+      #support-window.open {
+        display: flex;
+      }
+
       .support-head {
-        padding: 15px;
-        background: linear-gradient(120deg, #176fc0, #7658db);
+        padding: 17px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-      }
-      .support-head button {
-        background: #ffffff22;
-        border: 0;
+        background: linear-gradient(110deg, var(--accent), var(--accent2));
         color: white;
-        border-radius: 8px;
-        padding: 7px;
       }
+
+      .support-head strong {
+        font-size: 13px;
+      }
+
+      .support-head button {
+        color: white;
+        background: transparent;
+        font-size: 22px;
+      }
+
       #support-messages {
         flex: 1;
-        overflow: auto;
-        padding: 12px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding: 13px;
       }
+
       .support-compose {
         display: flex;
         gap: 7px;
-        padding: 10px;
-        border-top: 1px solid var(--border);
-      }
-      .support-compose input {
-        min-width: 0;
-        flex: 1;
-        background: #252530;
-        border: 1px solid var(--border);
-        border-radius: 9px;
         padding: 11px;
-        color: white;
+        border-top: 1px solid var(--line);
       }
+
+      .support-compose input {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+        background: var(--surface2);
+        color: var(--text);
+        outline: none;
+        font-size: 12px;
+      }
+
       .support-compose button {
-        background: #2997ff;
-        border: 0;
+        background: var(--accent);
         color: white;
-        border-radius: 9px;
-        padding: 10px 13px;
+        border-radius: 10px;
+        padding: 0 13px;
+        font-weight: 800;
       }
+
       .support-hint {
-        padding: 9px 12px;
-        color: #aaa;
-        font-size: 11px;
+        padding: 0 12px 10px;
+        color: var(--muted);
+        font-size: 10px;
       }
-      body.light-theme {
-        --bg: #f4f6fa;
-        --text: #17171c;
-        --muted: #666;
-        background: #f4f6fa;
-        color: #17171c;
+
+      .hidden {
+        display: none !important;
       }
-      body.light-theme .header {
-        background: #ffffffed;
+
+      /* LIGHT THEME */
+
+      body.light-theme .card {
+        background: white;
       }
-      body.light-theme .logo {
-        color: #17171c;
+
+      body.light-theme .hero-eyebrow {
+        color: #6046d8;
       }
-      body.light-theme .card,
-      body.light-theme .cart-content,
-      body.light-theme .pm-dialog,
-      body.light-theme .extra-box {
-        background: #fff;
-        color: #17171c;
+
+      body.light-theme .cat-btn:hover,
+      body.light-theme .cat-btn.active {
+        color: white;
       }
-      body.light-theme .cart-item,
-      body.light-theme .pm-specs-box,
-      body.light-theme .pm-buy-box,
-      body.light-theme .pm-comments,
-      body.light-theme .review-form {
-        background: #f0f1f5;
-        color: #17171c;
+
+      body.light-theme .card-badge {
+        color: #6046d8;
       }
-      body.light-theme .review-entry {
-        background: #fff;
-        color: #17171c;
+
+      /* RESPONSIVE */
+
+      @media (max-width: 850px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .pm-layout {
+          gap: 20px;
+        }
+
+        .card-media {
+          height: 220px;
+        }
       }
-      body.light-theme .pm-specs-box li,
-      body.light-theme .review-entry p {
-        color: #555;
-      }
-      body.light-theme .order-field input {
-        background: #f1f2f5;
-        color: #17171c;
-      }
+
       @media (max-width: 650px) {
         .container {
-          padding: 0 14px;
+          width: calc(100% - 26px);
         }
+
+        .header-inner {
+          height: 68px;
+        }
+
+        .logo {
+          font-size: 17px;
+        }
+
+        .logo-icon {
+          width: 34px;
+          height: 34px;
+        }
+
+        .header-actions {
+          gap: 6px;
+        }
+
+        .header-action {
+          min-height: 37px;
+          padding: 0 9px;
+          font-size: 11px;
+        }
+
         .hero {
-          padding-top: 50px;
+          padding: 68px 10px 48px;
         }
+
+        .hero h1 {
+          letter-spacing: -2px;
+        }
+
+        .hero p {
+          font-size: 14px;
+        }
+
+        .categories {
+          gap: 7px;
+        }
+
+        .cat-btn {
+          padding: 10px 14px;
+          font-size: 11px;
+        }
+
         .grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 12px;
+          grid-template-columns: 1fr;
+          gap: 15px;
         }
+
+        .card {
+          display: grid;
+          grid-template-columns: 120px 1fr;
+          border-radius: 17px;
+        }
+
         .card-media {
-          height: 165px;
-          padding: 12px;
+          height: 100%;
+          min-height: 190px;
+          padding: 10px;
         }
+
         .card-body {
-          padding: 12px;
+          padding: 15px 12px;
         }
+
         .card-body h3 {
           font-size: 14px;
         }
+
         .card-spec {
           font-size: 11px;
         }
+
+        .card-bottom {
+          margin-top: 12px;
+          flex-wrap: wrap;
+        }
+
         .price {
           font-size: 15px;
         }
+
         .add-to-cart {
-          font-size: 11px;
-          padding: 9px;
+          padding: 9px 10px;
+          font-size: 10px;
         }
+
+        .details-btn {
+          margin-top: 8px;
+          padding: 8px;
+        }
+
+        .pm-dialog {
+          padding: 20px;
+        }
+
         .pm-layout {
           grid-template-columns: 1fr;
         }
-        .pm-buy-box {
-          grid-column: auto;
-        }
+
         .pm-gallery {
-          height: 260px;
+          min-height: 230px;
         }
-        .pm-dialog {
-          padding: 16px;
+
+        .pm-gallery img {
+          height: 210px;
         }
-        .header-inner {
-          justify-content: center;
+
+        .pm-info h2 {
+          font-size: 23px;
         }
-        .logo {
-          margin-right: auto;
-        }
-        .admin-chat-list {
+
+        .admin-chat-layout {
           grid-template-columns: 1fr;
         }
+
         .admin-chat-users {
-          border: 0;
-          border-bottom: 1px solid var(--border);
-          padding-bottom: 10px;
+          max-height: 130px;
+        }
+
+        .extra-box {
+          padding: 20px;
+        }
+
+        .cart-content {
+          padding: 20px;
+        }
+
+        #support-launch {
+          right: 16px;
+          bottom: 16px;
+        }
+
+        #support-window {
+          right: 15px;
+          bottom: 85px;
         }
       }
     </style>
   </head>
+
   <body>
+    <!-- HEADER -->
     <header class="header">
       <div class="container header-inner">
-        <a href="#" class="logo"
-          ><span class="logo-icon">✦</span>AETHER Store</a
-        >
+        <a href="#" class="logo">
+          <span class="logo-icon">A</span>
+          AETHER
+        </a>
+
         <div class="header-actions">
-          <button class="header-action" id="auth-button">
-            Войти через Google
-          </button>
-          <button class="header-action" id="theme-button">☀️</button>
-          <button class="header-action" id="admin-button" style="display: none">
-            Админ-панель
-          </button>
-          <button class="cart-toggle" id="open-cart">
-            🛒 Корзина <span class="cart-count" id="cart-count">0</span>
+          <button class="header-action" id="themeBtn">☀️</button>
+          <button class="header-action" id="loginBtn">Войти</button>
+          <button class="header-action hidden" id="adminBtn">Админ</button>
+          <button class="header-action cart-toggle" id="cartBtn">
+            🛒 Корзина
+            <span class="cart-count" id="cartCount">0</span>
           </button>
         </div>
       </div>
     </header>
 
-    <main>
+    <!-- HERO -->
+    <main class="container">
       <section class="hero">
-        <div class="container">
-          <div class="hero-eyebrow">✦ Экосистема нового поколения</div>
-          <h1>Техника, которая <span>оживает</span></h1>
-          <p>
-            Смартфоны, ноутбуки, планшеты, часы и аудио. Выбирайте любимую
-            технику в AETHER Store.
-          </p>
-          <div class="categories">
-            <button class="cat-btn active" data-category="all">
-              ▦<br />Все
-            </button>
-            <button class="cat-btn" data-category="phones">
-              ▯<br />Телефоны
-            </button>
-            <button class="cat-btn" data-category="laptops">
-              ▱<br />Ноутбуки
-            </button>
-            <button class="cat-btn" data-category="tablets">
-              ▣<br />Планшеты
-            </button>
-            <button class="cat-btn" data-category="watches">◷<br />Часы</button>
-            <button class="cat-btn" data-category="audio">♫<br />Аудио</button>
-            <button class="cat-btn" data-category="accessories">
-              ✧<br />Аксессуары
-            </button>
-          </div>
-        </div>
+        <div class="hero-eyebrow">✦ PREMIUM TECHNOLOGY STORE</div>
+        <h1>Технологии<br /><span>нового уровня.</span></h1>
+        <p>
+          Открой для себя мир Apple. Оригинальные устройства, стильный дизайн и
+          технологии, которые вдохновляют.
+        </p>
       </section>
+
+      <!-- CATEGORIES -->
+      <section class="categories" id="categories">
+        <button class="cat-btn active" data-cat="Все">Все товары</button>
+        <button class="cat-btn" data-cat="iPhone">iPhone</button>
+        <button class="cat-btn" data-cat="Mac">Mac</button>
+        <button class="cat-btn" data-cat="iPad">iPad</button>
+        <button class="cat-btn" data-cat="Watch">Watch</button>
+        <button class="cat-btn" data-cat="Audio">Audio</button>
+      </section>
+
+      <!-- PRODUCTS -->
       <section class="catalog">
-        <div class="container"><div class="grid" id="product-grid"></div></div>
+        <div class="section-heading">
+          <h2>Каталог</h2>
+          <span id="productCount">18 товаров</span>
+        </div>
+        <div class="grid" id="productGrid"></div>
       </section>
     </main>
-    <footer class="footer">© 2026 AETHER Store</footer>
 
-    <div class="cart-modal" id="cart-modal">
-      <div class="cart-backdrop" id="cart-backdrop"></div>
-      <section class="cart-content">
+    <footer class="footer">
+      <div class="container">
+        <strong>AETHER STORE</strong> · Магазин технологий <br /><br />
+        © 2026 AETHER. Все права защищены.
+      </div>
+    </footer>
+
+    <!-- CART -->
+    <div class="cart-modal" id="cartModal">
+      <div class="cart-backdrop" data-close-cart></div>
+      <aside class="cart-content">
         <div class="cart-header">
-          <h2>Моя корзина</h2>
-          <button class="cart-close" id="close-cart">×</button>
+          <h2>Корзина</h2>
+          <button class="cart-close" data-close-cart>×</button>
         </div>
-        <div class="cart-items" id="cart-items"></div>
-        <div class="cart-total-row">
-          <span>Итого:</span><span id="cart-total">$0</span>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="cart-body-info">
+          <div class="cart-total-row">
+            <span>Итого:</span>
+            <strong id="cartTotal">0 сум</strong>
+          </div>
+
+          <form id="checkoutForm">
+            <div class="order-field">
+              <label for="customerName">Ваше имя</label>
+              <input
+                id="customerName"
+                type="text"
+                placeholder="Введите имя"
+                required
+              />
+            </div>
+
+            <div class="order-field">
+              <label for="customerPhone">Номер телефона</label>
+              <input
+                id="customerPhone"
+                type="tel"
+                placeholder="+998 90 123 45 67"
+                required
+              />
+            </div>
+
+            <div class="order-field">
+              <label for="customerAddress">Адрес доставки</label>
+              <input
+                id="customerAddress"
+                type="text"
+                placeholder="Город, улица, дом"
+                required
+              />
+            </div>
+
+            <p class="cart-note">
+              Для оформления заказа необходимо войти через Google. После
+              оформления с вами свяжется менеджер.
+            </p>
+
+            <button class="btn-primary" id="checkoutBtn" type="submit">
+              Оформить заказ
+            </button>
+          </form>
+
+          <button class="cart-clear" id="clearCartBtn">Очистить корзину</button>
         </div>
-        <form class="cart-body-info" id="checkout-form">
-          <p class="cart-note">
-            Для оформления заказа войдите через Google и заполните данные.
-          </p>
-          <label class="order-field"
-            >Ваше имя<input id="customer-name" required placeholder="Ваше имя"
-          /></label>
-          <label class="order-field"
-            >Номер телефона<input
-              id="customer-phone"
-              type="tel"
-              required
-              placeholder="+998 __ ___ __ __"
-          /></label>
-          <button class="btn-primary" type="submit">Оформить заказ</button>
-          <button class="cart-clear" id="clear-cart" type="button">
-            Очистить корзину
-          </button>
-        </form>
-      </section>
+      </aside>
     </div>
 
-    <div class="product-modal" id="product-modal">
-      <div class="pm-backdrop" id="pm-backdrop"></div>
+    <!-- PRODUCT MODAL -->
+    <div class="product-modal" id="productModal">
+      <div class="pm-backdrop" data-close-product></div>
       <div class="pm-dialog">
-        <button class="pm-close" id="pm-close">×</button>
+        <button class="pm-close" data-close-product>×</button>
         <div class="pm-layout">
-          <div class="pm-gallery"><img id="pm-img" alt="" /></div>
+          <div class="pm-gallery">
+            <img id="pmImage" src="" alt="Товар" />
+          </div>
+
           <div class="pm-info">
-            <div class="pm-breadcrumbs">
-              AETHER Store / <span id="pm-cat"></span>
-            </div>
-            <h2 id="pm-title"></h2>
+            <div class="pm-breadcrumbs">AETHER / Каталог / Товар</div>
+            <h2 id="pmName"></h2>
             <div class="pm-rating-row">
-              <span class="pm-stars">★★★★★</span
-              ><strong id="pm-rating">Загрузка...</strong
-              ><span id="pm-reviews"></span>
+              ★★★★★ <span style="color: var(--muted)">Премиум устройство</span>
             </div>
+            <p
+              id="pmDescription"
+              style="color: var(--muted); font-size: 13px; line-height: 1.7"
+            ></p>
+
             <div class="pm-specs-box">
-              <h3>Характеристики товара</h3>
-              <ul id="pm-specs"></ul>
+              <h3>Характеристики</h3>
+              <ul id="pmSpecs"></ul>
             </div>
-          </div>
-          <div class="pm-buy-box">
-            <div class="pm-price" id="pm-price"></div>
-            <div class="pm-stock">● В наличии</div>
-            <button class="pm-buy-button" id="pm-add">
-              Добавить в корзину
-            </button>
-          </div>
-        </div>
-        <div class="pm-comments">
-          <h3>Отзывы покупателей</h3>
-          <div id="reviews-list">Открой товар, чтобы загрузить отзывы.</div>
-          <div class="review-form">
-            <h3>Оставить отзыв</h3>
-            <p id="review-login-note">
-              Войди через Google, чтобы оставить отзыв.
-            </p>
-            <select id="review-rating">
-              <option value="5">★★★★★ — 5</option>
-              <option value="4">★★★★☆ — 4</option>
-              <option value="3">★★★☆☆ — 3</option>
-              <option value="2">★★☆☆☆ — 2</option>
-              <option value="1">★☆☆☆☆ — 1</option>
-            </select>
-            <textarea
-              id="review-text"
-              rows="3"
-              maxlength="1000"
-              placeholder="Напиши свой отзыв..."
-            ></textarea>
-            <button id="send-review" type="button">Отправить отзыв</button>
+
+            <div class="pm-buy-box">
+              <div class="pm-price" id="pmPrice"></div>
+              <div class="pm-stock">● Доступен для заказа</div>
+              <button class="pm-buy-button" id="pmAddBtn">
+                Добавить в корзину
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="extra-modal" id="admin-modal">
+    <!-- ADMIN PANEL -->
+    <div class="extra-modal" id="adminModal">
+      <div class="pm-backdrop" data-close-admin></div>
       <div class="extra-box">
-        <button class="extra-close" id="admin-close">Закрыть</button>
+        <button class="extra-close" data-close-admin>×</button>
         <h2>Панель администратора</h2>
+
         <div class="admin-tabs">
-          <button class="active" id="tab-orders">Заказы</button
-          ><button id="tab-chats">Чат поддержки</button>
+          <button class="active" data-admin-tab="orders">Заказы</button>
+          <button data-admin-tab="chats">Чаты поддержки</button>
         </div>
-        <div id="admin-orders">Загрузка...</div>
-        <div id="admin-chats" style="display: none">
-          <div class="admin-chat-list">
-            <div class="admin-chat-users" id="admin-chat-users">
-              Пока нет обращений.
+
+        <div id="adminOrders">
+          <div id="ordersList">Загрузка заказов...</div>
+        </div>
+
+        <div id="adminChats" class="hidden">
+          <div class="admin-chat-layout">
+            <div class="admin-chat-users" id="adminChatUsers">
+              <p style="color: var(--muted); font-size: 12px">
+                Загрузка чатов...
+              </p>
             </div>
-            <div>
-              <strong id="admin-chat-title">Выбери покупателя</strong>
-              <div class="chat-messages" id="admin-chat-messages"></div>
-              <form class="chat-compose" id="admin-chat-form">
+            <div class="admin-chat-area">
+              <div
+                id="adminChatTitle"
+                style="font-size: 12px; color: var(--muted); padding: 5px"
+              >
+                Выбери чат
+              </div>
+              <div class="chat-messages" id="adminChatMessages">
+                <div class="cart-empty">Выбери пользователя слева.</div>
+              </div>
+              <form class="chat-compose" id="adminChatForm">
                 <input
-                  id="admin-chat-input"
-                  placeholder="Ответ покупателю..."
+                  id="adminChatInput"
+                  type="text"
+                  placeholder="Ответ клиенту..."
                   required
-                /><button type="submit">Ответить</button>
+                />
+                <button type="submit">➤</button>
               </form>
             </div>
           </div>
@@ -1022,54 +1432,59 @@
       </div>
     </div>
 
-    <button id="support-launch" title="Чат поддержки">✉</button>
+    <!-- CUSTOMER SUPPORT -->
+    <button id="support-launch" title="Поддержка">✉</button>
+
     <div id="support-window">
       <div class="support-head">
-        <div>
-          <strong>Поддержка AETHER</strong>
-          <div style="font-size: 11px; margin-top: 4px">
-            Напишите нам — мы ответим
-          </div>
+        <strong>AETHER · Поддержка</strong>
+        <button id="supportClose">×</button>
+      </div>
+      <div id="support-messages">
+        <div class="cart-empty">
+          Привет! Напиши нам, и мы постараемся помочь.
         </div>
-        <button id="support-close">✕</button>
       </div>
-      <div class="support-hint" id="support-hint">
-        Войдите через Google, чтобы написать администратору.
-      </div>
-      <div id="support-messages"></div>
-      <form class="support-compose" id="support-form">
+      <form class="support-compose" id="supportForm">
         <input
-          id="support-input"
+          id="supportInput"
+          type="text"
           placeholder="Ваше сообщение..."
-          maxlength="1000"
           required
-        /><button type="submit">➤</button>
+        />
+        <button type="submit">➤</button>
       </form>
+      <div class="support-hint" id="supportHint">
+        Войдите через Google, чтобы написать в поддержку.
+      </div>
     </div>
 
+    <!-- FIREBASE + APP -->
     <script type="module">
       import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
       import {
         getAuth,
         GoogleAuthProvider,
         signInWithPopup,
-        signOut,
         onAuthStateChanged,
+        signOut,
       } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
       import {
         getFirestore,
         collection,
-        addDoc,
-        getDocs,
-        query,
-        where,
-        serverTimestamp,
         doc,
+        addDoc,
         setDoc,
+        updateDoc,
         onSnapshot,
+        query,
         orderBy,
+        serverTimestamp,
       } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+      // FIREBASE CONFIG
       const firebaseConfig = {
         apiKey: "AIzaSyAhwpJS4ucvkvUNr-QmLL7LwxEorOTa9qQ",
         authDomain: "aether-store-ffa8d.firebaseapp.com",
@@ -1080,1040 +1495,1146 @@
         measurementId: "G-7XR5J0CHZK",
       };
 
+      // ТОЛЬКО ЭТОТ GOOGLE EMAIL ИМЕЕТ ДОСТУП К АДМИН-ПАНЕЛИ
+      const ADMIN_EMAIL = "a8208182@gmail.com";
+
       const app = initializeApp(firebaseConfig);
       const auth = getAuth(app);
       const db = getFirestore(app);
-      const provider = new GoogleAuthProvider();
-      const ADMIN_EMAIL = "a8208182@gmail.com";
-      const $ = (id) => document.getElementById(id);
 
-      let currentUser = null;
-      let cart = [];
-      let selectedProduct = null;
-      let activeChatId = null;
-      let stopUserMessages = null;
-      let stopAdminMessages = null;
-      let stopAdminChatList = null;
-      let currentCategory = "all";
+      const googleProvider = new GoogleAuthProvider();
+      googleProvider.setCustomParameters({
+        prompt: "select_account",
+      });
 
-      const money = (n) => "$" + Number(n || 0).toLocaleString("en-US");
-      const isAdmin = () =>
-        !!currentUser &&
-        currentUser.email === ADMIN_EMAIL &&
-        currentUser.emailVerified;
+      // PRODUCT IMAGES
+      const images = {
+        iPhone:
+          "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=85",
+        Mac: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=85",
+        iPad: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=85",
+        Watch:
+          "https://images.unsplash.com/photo-1551816230-ef5deaed4a26?auto=format&fit=crop&w=900&q=85",
+        Audio:
+          "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
+      };
 
+      // PRODUCT CATALOG
+      // Цены ниже примерные. Измени их на свои перед публикацией.
       const products = [
         {
           id: 1,
           name: "iPhone 16 Pro Max",
-          category: "phones",
-          categoryName: "Телефон",
-          spec: '6.9" OLED · A18 Pro · 256 ГБ',
-          price: 1199,
-          image:
-            "https://www.worldshop.eu/media/Image/desktopWidthDesktop-webp/.f3rn790Z/Image-26674/apple-iphone16pro-max-smartphone-512gb-white-titanium.webp",
+          category: "iPhone",
+          price: 17900000,
+          badge: "Хит продаж",
+          spec: "256 GB · Titanium · A18 Pro",
+          description:
+            "Флагманский смартфон Apple с профессиональной камерой и мощным процессором.",
           specs: [
-            "Экран: 6.9 дюйма OLED",
-            "Процессор: Apple A18 Pro",
-            "Память: 256 ГБ",
-            "Камера: 48 МП",
-            "Связь: 5G",
-            "Гарантия: 12 месяцев",
+            "Экран: Super Retina XDR",
+            "Процессор: A18 Pro",
+            "Память: 256 GB",
+            "Камера: Pro система",
           ],
         },
         {
           id: 2,
           name: "iPhone 16 Pro",
-          category: "phones",
-          categoryName: "Телефон",
-          spec: '6.3" ProMotion · Титан · 128 ГБ',
-          price: 999,
-          image:
-            "https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/plain/s3://cms/product/1b/a7/1ba7a4e2b21549bdd8820f9a8abf2c78/250331120258155533.webp",
+          category: "iPhone",
+          price: 15500000,
+          badge: "Premium",
+          spec: "256 GB · Titanium · A18 Pro",
+          description:
+            "Мощный смартфон с премиальным корпусом и передовыми функциями.",
           specs: [
-            "Экран: 6.3 дюйма OLED",
-            "Процессор: Apple A18 Pro",
-            "Память: 128 ГБ",
-            "Корпус: Титан",
-            "Камера: 48 МП",
-            "Гарантия: 12 месяцев",
+            "Экран: Super Retina XDR",
+            "Процессор: A18 Pro",
+            "Память: 256 GB",
+            "Камера: Pro система",
           ],
         },
         {
           id: 3,
           name: "iPhone 16",
-          category: "phones",
-          categoryName: "Телефон",
-          spec: '6.1" Super Retina · 128 ГБ',
-          price: 799,
-          image:
-            "https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/plain/s3://cms/product/a0/98/a0984fe41fc335f8195bc46eb02762e1/250331120132866795.webp",
+          category: "iPhone",
+          price: 11900000,
+          badge: "Новинка",
+          spec: "128 GB · A18 · OLED",
+          description:
+            "Современный iPhone с ярким экраном и быстрой производительностью.",
           specs: [
-            "Экран: 6.1 дюйма",
-            "Процессор: Apple A18",
-            "Память: 128 ГБ",
-            "Камера: 48 МП",
-            "Связь: 5G",
-            "Гарантия: 12 месяцев",
+            "Экран: OLED",
+            "Процессор: A18",
+            "Память: 128 GB",
+            "Камера: Dual Camera",
           ],
         },
         {
           id: 4,
           name: "iPhone 15",
-          category: "phones",
-          categoryName: "Телефон",
-          spec: '6.1" Dynamic Island · 128 ГБ',
-          price: 699,
-          image:
-            "https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/plain/s3://cms/product/77/69/7769548220e408eca83b01da601001db/250331120239201231.webp",
+          category: "iPhone",
+          price: 9800000,
+          badge: "Популярный",
+          spec: "128 GB · Dynamic Island",
+          description:
+            "Стильный смартфон для повседневных задач, фотографии и развлечений.",
           specs: [
-            "Экран: 6.1 дюйма OLED",
-            "Процессор: Apple A16",
-            "Память: 128 ГБ",
-            "Камера: 48 МП",
-            "Разъём: USB-C",
-            "Гарантия: 12 месяцев",
+            "Экран: Super Retina XDR",
+            "Память: 128 GB",
+            "Dynamic Island",
+            "USB-C",
           ],
         },
         {
           id: 5,
-          name: 'MacBook Pro 16" M4 Max',
-          category: "laptops",
-          categoryName: "Ноутбук",
-          spec: "Liquid Retina XDR · 36 ГБ · 1 ТБ",
-          price: 3499,
-          image:
-            "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+          name: "iPhone 13",
+          category: "iPhone",
+          price: 6400000,
+          badge: "Выгодно",
+          spec: "128 GB · OLED",
+          description:
+            "Проверенная модель iPhone с хорошей камерой и производительностью.",
           specs: [
-            "Экран: 16 дюймов Liquid Retina XDR",
-            "Чип: Apple M4 Max",
-            "ОЗУ: 36 ГБ",
-            "SSD: 1 ТБ",
-            "Операционная система: macOS",
-            "Гарантия: 12 месяцев",
+            "Экран: OLED",
+            "Память: 128 GB",
+            "Камера: Dual Camera",
+            "Face ID",
           ],
         },
         {
           id: 6,
-          name: 'MacBook Pro 14" M4',
-          category: "laptops",
-          categoryName: "Ноутбук",
-          spec: '14.2" XDR · 16 ГБ · 512 ГБ',
-          price: 1599,
-          image:
-            "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=800&q=80",
+          name: "MacBook Air M3",
+          category: "Mac",
+          price: 14500000,
+          badge: "Для работы",
+          spec: "13-inch · 16 GB · 256 GB",
+          description: "Лёгкий ноутбук Apple для работы, учёбы и творчества.",
           specs: [
-            "Экран: 14.2 дюйма",
-            "Чип: Apple M4",
-            "ОЗУ: 16 ГБ",
-            "SSD: 512 ГБ",
-            "Операционная система: macOS",
-            "Гарантия: 12 месяцев",
+            "Чип: Apple M3",
+            "Экран: Liquid Retina",
+            "ОЗУ: 16 GB",
+            "SSD: 256 GB",
           ],
         },
         {
           id: 7,
-          name: 'MacBook Air 15" M3',
-          category: "laptops",
-          categoryName: "Ноутбук",
-          spec: "Тонкий корпус · 16 ГБ · 256 ГБ",
-          price: 1299,
-          image:
-            "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=800&q=80",
+          name: "MacBook Air M2",
+          category: "Mac",
+          price: 10800000,
+          badge: "Популярный",
+          spec: "13-inch · 8 GB · 256 GB",
+          description: "Тонкий и лёгкий ноутбук с высокой автономностью.",
           specs: [
-            "Экран: 15 дюймов",
-            "Чип: Apple M3",
-            "ОЗУ: 16 ГБ",
-            "SSD: 256 ГБ",
-            "Операционная система: macOS",
-            "Гарантия: 12 месяцев",
+            "Чип: Apple M2",
+            "Экран: Liquid Retina",
+            "ОЗУ: 8 GB",
+            "SSD: 256 GB",
           ],
         },
         {
           id: 8,
-          name: 'iPad Pro 13" M4',
-          category: "tablets",
-          categoryName: "Планшет",
-          spec: "Tandem OLED · Ultra Retina XDR",
-          price: 1299,
-          image:
-            "https://maxcom.uz/storage/product/hB78iBYPpbbLVtuVaf566RxxOOpRL84kqQOusXy3.png",
+          name: "MacBook Pro M3",
+          category: "Mac",
+          price: 25900000,
+          badge: "Pro",
+          spec: "14-inch · 16 GB · 512 GB",
+          description:
+            "Профессиональный ноутбук для сложных задач и творчества.",
           specs: [
-            "Экран: 13 дюймов OLED",
-            "Чип: Apple M4",
-            "Память: 256 ГБ",
-            "Камера: 12 МП",
-            "Поддержка Apple Pencil Pro",
-            "Гарантия: 12 месяцев",
+            "Чип: Apple M3",
+            "Экран: Liquid Retina XDR",
+            "ОЗУ: 16 GB",
+            "SSD: 512 GB",
           ],
         },
         {
           id: 9,
-          name: 'iPad Air 11" M2',
-          category: "tablets",
-          categoryName: "Планшет",
-          spec: "Liquid Retina · Apple Pencil Pro",
-          price: 599,
-          image:
-            "https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/w:512/plain/s3://cms/product/86/86/868664f9d715eae4ad81a93428026da3/260303190022769545.webp",
+          name: "iPad Pro M4",
+          category: "iPad",
+          price: 14900000,
+          badge: "Pro",
+          spec: "11-inch · 256 GB · OLED",
+          description:
+            "Мощный планшет с передовым дисплеем и поддержкой аксессуаров.",
           specs: [
-            "Экран: 11 дюймов Liquid Retina",
-            "Чип: Apple M2",
-            "Память: 128 ГБ",
-            "Поддержка Apple Pencil Pro",
-            "USB-C",
-            "Гарантия: 12 месяцев",
+            "Чип: Apple M4",
+            "Экран: OLED",
+            "Память: 256 GB",
+            "Поддержка Apple Pencil",
           ],
         },
         {
           id: 10,
-          name: "iPad mini",
-          category: "tablets",
-          categoryName: "Планшет",
-          spec: '8.3" · Компактный и мощный',
-          price: 499,
-          image:
-            "https://www.apple.com/v/ipad-mini/a/images/overview/media-hero/hero_endframe__fa28q2pr6ree_large.png",
+          name: "iPad Air M2",
+          category: "iPad",
+          price: 8500000,
+          badge: "Для учёбы",
+          spec: "11-inch · 128 GB",
+          description: "Универсальный планшет для учёбы, работы и развлечений.",
           specs: [
-            "Экран: 8.3 дюйма",
-            "Компактный корпус",
-            "Память: 128 ГБ",
+            "Чип: Apple M2",
+            "Экран: Liquid Retina",
+            "Память: 128 GB",
             "Поддержка Apple Pencil",
-            "USB-C",
-            "Гарантия: 12 месяцев",
           ],
         },
         {
           id: 11,
-          name: "Apple Watch Ultra 2",
-          category: "watches",
-          categoryName: "Часы",
-          spec: "49 мм · Титан · GPS + Cellular",
-          price: 799,
-          image:
-            "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MJVH4ref_AV1?wid=1200&hei=1200&fmt=webp-alpha&qlt=90",
-          specs: [
-            "Корпус: 49 мм",
-            "Материал: Титан",
-            "GPS + Cellular",
-            "Водонепроницаемость",
-            "Мониторинг активности",
-            "Гарантия: 12 месяцев",
-          ],
+          name: "iPad 10",
+          category: "iPad",
+          price: 5200000,
+          badge: "Выгодно",
+          spec: "64 GB · Liquid Retina",
+          description: "Удобный планшет для повседневных задач.",
+          specs: ["Экран: Liquid Retina", "Память: 64 GB", "USB-C", "Touch ID"],
         },
         {
           id: 12,
-          name: "Apple Watch Series 10",
-          category: "watches",
-          categoryName: "Часы",
-          spec: "46 мм · Тонкий дисплей OLED",
-          price: 399,
-          image:
-            "https://assets.asaxiy.uz/product/items/desktop/2508006c08d9b928eac3a9ebc3338e652024101318204855893t7Dxm5jWcU.webp",
+          name: "Apple Watch Ultra 2",
+          category: "Watch",
+          price: 8200000,
+          badge: "Ultra",
+          spec: "Titanium · GPS + Cellular",
+          description:
+            "Защищённые часы для спорта, путешествий и активного образа жизни.",
           specs: [
-            "Корпус: 46 мм",
-            "Дисплей: OLED",
-            "Мониторинг здоровья",
-            "Отслеживание активности",
-            "Водонепроницаемость",
-            "Гарантия: 12 месяцев",
+            "Корпус: Titanium",
+            "Яркий Retina дисплей",
+            "GPS + Cellular",
+            "Водозащита",
           ],
         },
         {
           id: 13,
-          name: "AirPods Max USB-C",
-          category: "audio",
-          categoryName: "Аудио",
-          spec: "Пространственное аудио · ANC",
-          price: 549,
-          image:
-            "https://crdms.images.consumerreports.org/f_auto,w_1200/prod/products/cr/models/415551-noise-canceling-wireless-over-ear-on-ear-headphones-apple-airpods-max-usb-c-10040978.png",
+          name: "Apple Watch Series 10",
+          category: "Watch",
+          price: 5200000,
+          badge: "Новинка",
+          spec: "GPS · Aluminium",
+          description:
+            "Умные часы с современным дизайном и полезными функциями.",
           specs: [
-            "Тип: полноразмерные наушники",
-            "Активное шумоподавление",
-            "Пространственное аудио",
-            "Разъём: USB-C",
-            "Беспроводное подключение",
-            "Гарантия: 12 месяцев",
+            "OLED дисплей",
+            "Алюминиевый корпус",
+            "GPS",
+            "Мониторинг активности",
           ],
         },
         {
           id: 14,
-          name: "AirPods Pro 2",
-          category: "audio",
-          categoryName: "Аудио",
-          spec: "Шумоподавление · MagSafe USB-C",
-          price: 249,
-          image:
-            "https://cf.value4it.com/share/common/rc/Apple/AirPods_Pro_2/images/chargers_small_2x.png?600003fff910",
+          name: "Apple Watch SE 2",
+          category: "Watch",
+          price: 3100000,
+          badge: "Выгодно",
+          spec: "GPS · Sport Band",
+          description: "Практичные часы для повседневного использования.",
           specs: [
-            "Тип: внутриканальные",
-            "Активное шумоподавление",
-            "Пространственное аудио",
-            "Зарядка MagSafe",
-            "USB-C",
-            "Гарантия: 12 месяцев",
+            "Retina дисплей",
+            "GPS",
+            "Мониторинг активности",
+            "Уведомления",
           ],
         },
         {
           id: 15,
-          name: "HomePod 2",
-          category: "audio",
-          categoryName: "Аудио",
-          spec: "Умная колонка · Hi-Fi звук",
-          price: 299,
-          image:
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR66hgdqaTOLtYVWZ4vrOcB9DVksWAv88U-ZPZxHXNrKg&s",
+          name: "AirPods Pro 2",
+          category: "Audio",
+          price: 2800000,
+          badge: "Хит",
+          spec: "Active Noise Cancellation",
+          description: "Наушники с шумоподавлением и качественным звучанием.",
           specs: [
-            "Тип: умная колонка",
-            "Качественный Hi-Fi звук",
-            "Голосовое управление",
-            "Беспроводное подключение",
-            "Интеграция с Apple",
-            "Гарантия: 12 месяцев",
+            "Активное шумоподавление",
+            "Пространственное аудио",
+            "Зарядный кейс",
+            "Bluetooth",
           ],
         },
         {
           id: 16,
-          name: "Magic Keyboard",
-          category: "accessories",
-          categoryName: "Аксессуар",
-          spec: "Touch ID · Подсветка клавиш",
-          price: 149,
-          image:
-            "https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill/plain/s3://cms/product/0a/78/0a788025f50fe2f953add4cbb0f2aa54/250410160021473266.webp",
+          name: "AirPods 4 ANC",
+          category: "Audio",
+          price: 2100000,
+          badge: "Новинка",
+          spec: "Noise Cancellation",
+          description: "Комфортные наушники с компактным дизайном.",
           specs: [
-            "Тип: клавиатура",
-            "Touch ID",
-            "Подсветка клавиш",
-            "Беспроводное подключение",
-            "Совместимость с Mac",
-            "Гарантия: 12 месяцев",
+            "Шумоподавление",
+            "Пространственное аудио",
+            "Зарядный кейс",
+            "Bluetooth",
           ],
         },
         {
           id: 17,
-          name: "Magic Mouse",
-          category: "accessories",
-          categoryName: "Аксессуар",
-          spec: "Multi-Touch поверхность · USB-C",
-          price: 79,
-          image:
-            "https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/h:900/rt:fill/w:900/plain/s3://cms/product/8f/34/8f34dfd96d2d282d68b179ce7cf38384/260226130009409147.webp",
+          name: "AirPods 3",
+          category: "Audio",
+          price: 1700000,
+          badge: "Популярный",
+          spec: "Spatial Audio · Wireless",
+          description: "Беспроводные наушники Apple для музыки и звонков.",
           specs: [
-            "Тип: беспроводная мышь",
-            "Multi-Touch поверхность",
-            "Разъём: USB-C",
-            "Аккумуляторная батарея",
-            "Совместимость с Mac",
-            "Гарантия: 12 месяцев",
+            "Пространственное аудио",
+            "Удобная посадка",
+            "Зарядный кейс",
+            "Bluetooth",
           ],
         },
         {
           id: 18,
-          name: "MagSafe Charger Duo",
-          category: "accessories",
-          categoryName: "Аксессуар",
-          spec: "Быстрая беспроводная зарядка",
-          price: 129,
-          image:
-            "https://mcbro.uz/cdn/shop/files/2_ba87b0e3-f9e8-4aad-827d-53d20ad69ab7.png?v=1701180062",
+          name: "Magic Mouse",
+          category: "Audio",
+          price: 950000,
+          badge: "Аксессуар",
+          spec: "Wireless · Multi-Touch",
+          description: "Беспроводная мышь Apple с сенсорной поверхностью.",
           specs: [
-            "Тип: беспроводная зарядка",
-            "Поддержка MagSafe",
-            "Зарядка двух устройств",
-            "Компактный дизайн",
-            "Совместимость с iPhone",
-            "Гарантия: 12 месяцев",
+            "Multi-Touch",
+            "Беспроводное подключение",
+            "Перезаряжаемый аккумулятор",
+            "Bluetooth",
           ],
         },
       ];
 
-      // КОРЗИНА: сохранение в браузере
-      const CART_KEY = "aether-cart-v1";
+      // APP STATE
+      let currentUser = null;
+      let activeCategory = "Все";
+      let cart = JSON.parse(localStorage.getItem("aether_cart") || "[]");
+      let selectedProduct = null;
+
+      let stopOrdersListener = null;
+      let stopAdminChatsListener = null;
+      let stopAdminMessagesListener = null;
+      let stopUserMessagesListener = null;
+
+      let selectedAdminChat = null;
+
+      // HELPERS
+      const $ = (selector) => document.querySelector(selector);
+
+      function money(value) {
+        return new Intl.NumberFormat("ru-RU").format(value) + " сум";
+      }
+
+      function escapeHTML(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[char],
+        );
+      }
+
+      function showMessage(message) {
+        alert(message);
+      }
 
       function saveCart() {
+        localStorage.setItem("aether_cart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      function getProduct(id) {
+        return products.find((product) => product.id === Number(id));
+      }
+
+      // AUTHENTICATION
+      async function login() {
         try {
-          localStorage.setItem(
-            CART_KEY,
-            JSON.stringify(
-              cart.map((p) => ({ id: p.id, quantity: p.quantity })),
-            ),
-          );
-        } catch (e) {
-          console.error("Не удалось сохранить корзину", e);
+          await signInWithPopup(auth, googleProvider);
+        } catch (error) {
+          console.error("Google login error:", error);
+          showMessage("Не удалось войти через Google: " + error.message);
         }
       }
 
-      function restoreCart() {
+      async function logout() {
         try {
-          const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-          if (!Array.isArray(saved)) return;
-          cart = saved
-            .map((item) => {
-              const product = products.find((p) => p.id === Number(item.id));
-              const quantity = Math.max(
-                1,
-                Math.min(99, Number(item.quantity) || 1),
-              );
-              return product ? { ...product, quantity } : null;
-            })
-            .filter(Boolean);
-        } catch (e) {
-          console.error("Ошибка восстановления корзины", e);
-          cart = [];
+          await signOut(auth);
+        } catch (error) {
+          console.error(error);
+          showMessage("Не удалось выйти из аккаунта.");
         }
       }
 
-      // ТЕМА
-      $("theme-button").onclick = () => {
-        document.body.classList.toggle("light-theme");
-        const light = document.body.classList.contains("light-theme");
-        $("theme-button").textContent = light ? "🌙" : "☀️";
-        localStorage.setItem("aether-theme", light ? "light" : "dark");
-      };
-      if (localStorage.getItem("aether-theme") === "light") {
-        document.body.classList.add("light-theme");
-        $("theme-button").textContent = "🌙";
-      }
-
-      // АВТОРИЗАЦИЯ
-      $("auth-button").onclick = async () => {
-        try {
-          if (currentUser) {
-            if (confirm("Выйти из аккаунта Google?")) await signOut(auth);
-          } else {
-            await signInWithPopup(auth, provider);
-          }
-        } catch (e) {
-          console.error(e);
-          alert("Ошибка входа: " + e.message);
+      $("#loginBtn").addEventListener("click", () => {
+        if (currentUser) {
+          logout();
+        } else {
+          login();
         }
-      };
+      });
 
       onAuthStateChanged(auth, (user) => {
         currentUser = user;
-        $("auth-button").textContent = user
-          ? "👤 " + (user.displayName || user.email)
-          : "Войти через Google";
-        $("admin-button").style.display = isAdmin() ? "inline-block" : "none";
-        $("review-login-note").textContent = user
-          ? "Ты вошёл как " + user.email
-          : "Войди через Google, чтобы оставить отзыв.";
-        $("support-hint").textContent = user
-          ? "Ты можешь написать администратору."
-          : "Войди через Google, чтобы написать администратору.";
-        $("support-input").disabled = !user;
-
-        if (stopUserMessages) {
-          stopUserMessages();
-          stopUserMessages = null;
-        }
-        if (stopAdminMessages) {
-          stopAdminMessages();
-          stopAdminMessages = null;
-        }
-        if (stopAdminChatList) {
-          stopAdminChatList();
-          stopAdminChatList = null;
-        }
 
         if (user) {
-          listenUserChat();
+          $("#loginBtn").textContent = "Выйти";
         } else {
-          $("support-messages").innerHTML = "";
-          $("admin-button").style.display = "none";
+          $("#loginBtn").textContent = "Войти";
+        }
+
+        const isAdmin = user && user.email === ADMIN_EMAIL;
+        $("#adminBtn").classList.toggle("hidden", !isAdmin);
+
+        if (!isAdmin) {
+          stopOrdersListener?.();
+          stopAdminChatsListener?.();
+          stopAdminMessagesListener?.();
+          stopOrdersListener = null;
+          stopAdminChatsListener = null;
+          stopAdminMessagesListener = null;
+          selectedAdminChat = null;
+          $("#adminModal").classList.remove("open");
+        }
+
+        if (user && $("#support-window").classList.contains("open")) {
+          listenUserMessages();
+        } else {
+          stopUserMessagesListener?.();
+          stopUserMessagesListener = null;
+        }
+
+        $("#supportHint").textContent = user
+          ? "Сообщения видны службе поддержки."
+          : "Войдите через Google, чтобы написать в поддержку.";
+      });
+
+      // PRODUCTS
+      function renderProducts() {
+        const filtered =
+          activeCategory === "Все"
+            ? products
+            : products.filter((product) => product.category === activeCategory);
+
+        $("#productCount").textContent = filtered.length + " товаров";
+
+        $("#productGrid").innerHTML = filtered
+          .map(
+            (product) => `
+        <article class="card">
+          <div class="card-media">
+            <span class="card-badge">${escapeHTML(product.badge)}</span>
+            <img
+              src="${
+                product.category === "Audio" && product.id === 18
+                  ? images.Audio
+                  : images[product.category]
+              }"
+              alt="${escapeHTML(product.name)}"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="card-body">
+            <h3>${escapeHTML(product.name)}</h3>
+            <div class="card-spec">${escapeHTML(product.spec)}</div>
+
+            <div class="card-bottom">
+              <div class="price">
+                ${money(product.price)}
+                <small>Цена за 1 шт.</small>
+              </div>
+
+              <button class="add-to-cart" data-add="${product.id}">
+                + В корзину
+              </button>
+            </div>
+
+            <button class="details-btn" data-details="${product.id}">
+              Подробнее о товаре
+            </button>
+          </div>
+        </article>
+      `,
+          )
+          .join("");
+      }
+
+      $("#categories").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-cat]");
+        if (!button) return;
+
+        activeCategory = button.dataset.cat;
+
+        document.querySelectorAll(".cat-btn").forEach((item) => {
+          item.classList.toggle("active", item === button);
+        });
+
+        renderProducts();
+      });
+
+      $("#productGrid").addEventListener("click", (event) => {
+        const addButton = event.target.closest("[data-add]");
+        const detailsButton = event.target.closest("[data-details]");
+
+        if (addButton) {
+          addToCart(addButton.dataset.add);
+        }
+
+        if (detailsButton) {
+          openProduct(detailsButton.dataset.details);
         }
       });
 
-      // КАТАЛОГ
-      function renderProducts(category = "all") {
-        currentCategory = category;
-        $("product-grid").innerHTML = "";
-        products
-          .filter((p) => category === "all" || p.category === category)
-          .forEach((p) => {
-            const card = document.createElement("article");
-            card.className = "card";
-            card.innerHTML = `
-<div class="card-media">
-<img src="${p.image}" alt="${p.name}" loading="lazy">
-<span class="card-badge">${p.categoryName}</span>
-</div>
-<div class="card-body">
-<h3>${p.name}</h3>
-<p class="card-spec">${p.spec}</p>
-<div class="card-bottom">
-<span class="price">${money(p.price)}</span>
-<button class="add-to-cart">Заказать</button>
-</div>
-</div>`;
-            card.onclick = () => openProduct(p);
-            card.querySelector("img").onerror = (e) =>
-              (e.target.style.opacity = ".25");
-            card.querySelector(".add-to-cart").onclick = (e) => {
-              e.stopPropagation();
-              addToCart(p);
-            };
-            $("product-grid").appendChild(card);
-          });
-      }
+      function openProduct(id) {
+        const product = getProduct(id);
+        if (!product) return;
 
-      document.querySelectorAll(".cat-btn").forEach((b) => {
-        b.onclick = () => {
-          document
-            .querySelectorAll(".cat-btn")
-            .forEach((x) => x.classList.remove("active"));
-          b.classList.add("active");
-          renderProducts(b.dataset.category);
-        };
-      });
+        selectedProduct = product;
 
-      // КАРТОЧКА ТОВАРА
-      function openProduct(p) {
-        selectedProduct = p;
-        $("pm-img").src = p.image;
-        $("pm-title").textContent = p.name;
-        $("pm-cat").textContent = p.categoryName;
-        $("pm-price").textContent = money(p.price);
-        $("pm-rating").textContent = "Загрузка...";
-        $("pm-reviews").textContent = "";
-        $("pm-specs").innerHTML = "";
-        p.specs.forEach((s) => {
-          const li = document.createElement("li");
-          li.textContent = s;
-          $("pm-specs").appendChild(li);
-        });
-        $("product-modal").classList.add("open");
-        document.body.style.overflow = "hidden";
-        loadReviews(p);
+        $("#pmName").textContent = product.name;
+        $("#pmDescription").textContent = product.description;
+        $("#pmPrice").textContent = money(product.price);
+        $("#pmImage").src = images[product.category];
+
+        $("#pmSpecs").innerHTML = product.specs
+          .map(
+            (spec) => `
+        <li>✓ ${escapeHTML(spec)}</li>
+      `,
+          )
+          .join("");
+
+        $("#productModal").classList.add("open");
       }
 
       function closeProduct() {
-        $("product-modal").classList.remove("open");
-        document.body.style.overflow = "";
+        $("#productModal").classList.remove("open");
+        selectedProduct = null;
       }
-      $("pm-close").onclick = closeProduct;
-      $("pm-backdrop").onclick = closeProduct;
 
-      $("pm-add").onclick = () => {
+      document.querySelectorAll("[data-close-product]").forEach((button) => {
+        button.addEventListener("click", closeProduct);
+      });
+
+      $("#pmAddBtn").addEventListener("click", () => {
         if (selectedProduct) {
-          addToCart(selectedProduct);
+          addToCart(selectedProduct.id);
           closeProduct();
-          openCart();
         }
-      };
+      });
 
-      // ОТЗЫВЫ
-      async function loadReviews(p) {
-        const list = $("reviews-list");
-        list.innerHTML = "<p>Загружаем отзывы...</p>";
-        try {
-          const snap = await getDocs(
-            query(collection(db, "reviews"), where("productId", "==", p.id)),
-          );
-          const reviews = snap.docs.map((d) => d.data());
-          reviews.sort(
-            (a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0),
-          );
-          list.innerHTML = "";
-          if (!reviews.length)
-            list.innerHTML =
-              '<div class="review-entry">Пока нет отзывов. Будь первым!</div>';
-          reviews.forEach((r) => {
-            const el = document.createElement("div");
-            el.className = "review-entry";
-            const name = document.createElement("strong");
-            name.textContent = r.userName || "Покупатель";
-            const stars = document.createElement("div");
-            stars.className = "review-stars";
-            const rating = Math.max(1, Math.min(5, Number(r.rating) || 5));
-            stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
-            const msg = document.createElement("p");
-            msg.textContent = r.text || "";
-            const date = document.createElement("div");
-            date.className = "review-meta";
-            date.textContent = "Покупатель AETHER Store";
-            el.append(name, stars, msg, date);
-            list.appendChild(el);
+      // CART
+      function addToCart(id) {
+        const product = getProduct(id);
+        if (!product) return;
+
+        const existing = cart.find((item) => item.id === product.id);
+
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({
+            id: product.id,
+            quantity: 1,
           });
-          const avg = reviews.length
-            ? reviews.reduce((s, r) => s + Number(r.rating || 0), 0) /
-              reviews.length
-            : null;
-          $("pm-rating").textContent =
-            avg === null ? "Нет оценок" : avg.toFixed(1);
-          $("pm-reviews").textContent = `(${reviews.length} отзывов)`;
-        } catch (e) {
-          console.error(e);
-          list.textContent =
-            "Не удалось загрузить отзывы. Проверь правила Firestore.";
         }
-      }
 
-      $("send-review").onclick = async () => {
-        if (!currentUser) return alert("Сначала войди через Google.");
-        if (!selectedProduct) return;
-        const text = $("review-text").value.trim();
-        const rating = Number($("review-rating").value);
-        if (text.length < 3)
-          return alert("Напиши отзыв хотя бы из 3 символов.");
-        try {
-          await addDoc(collection(db, "reviews"), {
-            productId: selectedProduct.id,
-            productName: selectedProduct.name,
-            userId: currentUser.uid,
-            userName: currentUser.displayName || currentUser.email,
-            rating,
-            text,
-            createdAt: serverTimestamp(),
-          });
-          $("review-text").value = "";
-          alert("Спасибо! Отзыв опубликован.");
-          loadReviews(selectedProduct);
-        } catch (e) {
-          alert("Ошибка отправки отзыва: " + e.message);
-        }
-      };
-
-      // КОРЗИНА
-      function addToCart(p) {
-        const old = cart.find((x) => x.id === p.id);
-        if (old) old.quantity++;
-        else cart.push({ ...p, quantity: 1 });
-        renderCart();
-      }
-
-      function renderCart() {
-        const root = $("cart-items");
-        root.innerHTML = "";
-        let total = 0,
-          count = 0;
-        if (!cart.length)
-          root.innerHTML = '<p class="cart-empty">Ваша корзина пока пуста</p>';
-
-        cart.forEach((p) => {
-          total += p.price * p.quantity;
-          count += p.quantity;
-          const row = document.createElement("div");
-          row.className = "cart-item";
-          const info = document.createElement("div");
-          info.className = "cart-item-info";
-          const name = document.createElement("strong");
-          name.textContent = p.name;
-          const price = document.createElement("small");
-          price.textContent = money(p.price);
-          const controls = document.createElement("div");
-          controls.className = "cart-controls";
-          const minus = document.createElement("button");
-          minus.textContent = "−";
-          minus.onclick = () => changeQuantity(p.id, -1);
-          const qty = document.createElement("span");
-          qty.textContent = p.quantity;
-          const plus = document.createElement("button");
-          plus.textContent = "+";
-          plus.onclick = () => changeQuantity(p.id, 1);
-          controls.append(minus, qty, plus);
-          info.append(name, price, controls);
-          const del = document.createElement("button");
-          del.className = "cart-delete";
-          del.textContent = "Удалить";
-          del.onclick = () => {
-            cart = cart.filter((x) => x.id !== p.id);
-            renderCart();
-          };
-          row.append(info, del);
-          root.appendChild(row);
-        });
-
-        $("cart-total").textContent = money(total);
-        $("cart-count").textContent = count;
         saveCart();
       }
 
-      function changeQuantity(id, n) {
-        const p = cart.find((x) => x.id === id);
-        if (!p) return;
-        p.quantity += n;
-        if (p.quantity <= 0) cart = cart.filter((x) => x.id !== id);
-        renderCart();
+      function changeQuantity(id, amount) {
+        const item = cart.find((product) => product.id === Number(id));
+        if (!item) return;
+
+        item.quantity += amount;
+
+        if (item.quantity <= 0) {
+          cart = cart.filter((product) => product.id !== Number(id));
+        }
+
+        saveCart();
+      }
+
+      function removeFromCart(id) {
+        cart = cart.filter((product) => product.id !== Number(id));
+        saveCart();
       }
 
       function clearCart() {
-        cart = [];
-        renderCart();
+        if (cart.length === 0) return;
+
+        if (confirm("Очистить корзину?")) {
+          cart = [];
+          saveCart();
+        }
       }
+
+      function getCartTotal() {
+        return cart.reduce((sum, item) => {
+          const product = getProduct(item.id);
+          return sum + (product ? product.price * item.quantity : 0);
+        }, 0);
+      }
+
+      function renderCart() {
+        const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        $("#cartCount").textContent = totalCount;
+
+        const total = getCartTotal();
+        $("#cartTotal").textContent = money(total);
+
+        if (cart.length === 0) {
+          $("#cartItems").innerHTML = `
+          <div class="cart-empty">
+            🛒<br /><br />
+            Корзина пока пустая.<br />
+            Добавь товары из каталога.
+          </div>
+        `;
+          return;
+        }
+
+        $("#cartItems").innerHTML = cart
+          .map((item) => {
+            const product = getProduct(item.id);
+            if (!product) return "";
+
+            return `
+          <div class="cart-item">
+            <img
+              class="cart-item-image"
+              src="${images[product.category]}"
+              alt="${escapeHTML(product.name)}"
+            />
+
+            <div class="cart-item-info">
+              <strong>${escapeHTML(product.name)}</strong>
+              <small>${money(product.price)}</small>
+
+              <div class="cart-controls">
+                <button data-minus="${product.id}">−</button>
+                <span>${item.quantity}</span>
+                <button data-plus="${product.id}">+</button>
+              </div>
+            </div>
+
+            <button class="cart-delete" data-delete="${product.id}" title="Удалить">
+              ×
+            </button>
+          </div>
+        `;
+          })
+          .join("");
+      }
+
+      $("#cartItems").addEventListener("click", (event) => {
+        const plus = event.target.closest("[data-plus]");
+        const minus = event.target.closest("[data-minus]");
+        const remove = event.target.closest("[data-delete]");
+
+        if (plus) changeQuantity(plus.dataset.plus, 1);
+        if (minus) changeQuantity(minus.dataset.minus, -1);
+        if (remove) removeFromCart(remove.dataset.delete);
+      });
 
       function openCart() {
-        $("cart-modal").classList.add("open");
-        document.body.style.overflow = "hidden";
+        $("#cartModal").classList.add("open");
       }
+
       function closeCart() {
-        $("cart-modal").classList.remove("open");
-        document.body.style.overflow = "";
+        $("#cartModal").classList.remove("open");
       }
 
-      $("open-cart").onclick = openCart;
-      $("close-cart").onclick = closeCart;
-      $("cart-backdrop").onclick = closeCart;
-      $("clear-cart").onclick = clearCart;
+      $("#cartBtn").addEventListener("click", openCart);
 
-      // ОФОРМЛЕНИЕ ЗАКАЗА
-      $("checkout-form").onsubmit = async (e) => {
-        e.preventDefault();
-        if (!cart.length) return alert("Корзина пуста.");
-        if (!currentUser) return alert("Сначала войди через Google.");
+      document.querySelectorAll("[data-close-cart]").forEach((button) => {
+        button.addEventListener("click", closeCart);
+      });
 
-        const name = $("customer-name").value.trim();
-        const phone = $("customer-phone").value.trim();
-        if (!name || !phone) return alert("Заполни имя и телефон.");
+      $("#clearCartBtn").addEventListener("click", clearCart);
 
-        const button = e.submitter;
+      // CHECKOUT / FIRESTORE ORDERS
+      $("#checkoutForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (cart.length === 0) {
+          showMessage("Сначала добавь товары в корзину.");
+          return;
+        }
+
+        if (!currentUser) {
+          showMessage("Сначала войди через Google, чтобы оформить заказ.");
+          await login();
+          return;
+        }
+
+        const name = $("#customerName").value.trim();
+        const phone = $("#customerPhone").value.trim();
+        const address = $("#customerAddress").value.trim();
+
+        if (!name || !phone || !address) {
+          showMessage("Заполни все поля заказа.");
+          return;
+        }
+
+        const orderItems = cart.map((item) => {
+          const product = getProduct(item.id);
+
+          return {
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            quantity: item.quantity,
+          };
+        });
+
+        const order = {
+          uid: currentUser.uid,
+          email: currentUser.email,
+          customerName: name,
+          phone,
+          address,
+          items: orderItems,
+          total: getCartTotal(),
+          status: "Новый",
+          createdAt: serverTimestamp(),
+        };
+
+        const button = $("#checkoutBtn");
         button.disabled = true;
-        button.textContent = "Отправка...";
+        button.textContent = "Отправка заказа...";
 
         try {
-          const orderItems = cart.map((p) => ({
-            id: p.id,
-            name: p.name,
-            price: p.price,
-            quantity: p.quantity,
-          }));
-          const total = cart.reduce((s, p) => s + p.price * p.quantity, 0);
+          await addDoc(collection(db, "orders"), order);
 
-          await addDoc(collection(db, "orders"), {
-            userId: currentUser.uid,
-            userEmail: currentUser.email,
-            customerName: name,
-            customerPhone: phone,
-            items: orderItems,
-            total,
-            currency: "USD",
-            status: "Новый",
-            createdAt: serverTimestamp(),
-          });
-
-          alert("Заказ успешно отправлен!");
-          clearCart();
-          e.target.reset();
+          cart = [];
+          saveCart();
+          $("#checkoutForm").reset();
           closeCart();
-        } catch (err) {
-          console.error(err);
-          alert("Ошибка заказа: " + err.message);
+
+          showMessage("Заказ успешно отправлен! Спасибо за покупку.");
+        } catch (error) {
+          console.error("Order error:", error);
+          showMessage(
+            "Не удалось сохранить заказ. Проверь настройки Firebase и правила Firestore.\n\n" +
+              error.message,
+          );
         } finally {
           button.disabled = false;
           button.textContent = "Оформить заказ";
         }
-      };
+      });
 
-      // АДМИН: ЗАКАЗЫ
-      async function loadOrders() {
-        const out = $("admin-orders");
-        out.textContent = "Загрузка заказов...";
-        if (!isAdmin()) return (out.textContent = "Доступ запрещён.");
-
-        try {
-          const snap = await getDocs(collection(db, "orders"));
-          if (snap.empty) return (out.textContent = "Заказов пока нет.");
-          out.innerHTML = "";
-
-          const orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          orders.sort(
-            (a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0),
-          );
-
-          orders.forEach((o) => {
-            const el = document.createElement("div");
-            el.className = "order-entry";
-            const title = document.createElement("strong");
-            title.textContent = "Заказ № " + o.id;
-            const details = document.createElement("p");
-            details.textContent =
-              "Имя: " +
-              (o.customerName || "") +
-              "\nТелефон: " +
-              (o.customerPhone || "") +
-              "\nEmail: " +
-              (o.userEmail || "") +
-              "\nСумма: " +
-              money(o.total) +
-              "\nСтатус: " +
-              (o.status || "Новый");
-            const items = document.createElement("p");
-            items.textContent = (o.items || [])
-              .map((x) => x.name + " × " + x.quantity)
-              .join(", ");
-            el.append(title, details, items);
-            out.appendChild(el);
-          });
-        } catch (e) {
-          console.error(e);
-          out.textContent = "Ошибка загрузки. Проверь правила Firestore.";
+      // ADMIN PANEL
+      function openAdmin() {
+        if (!currentUser || currentUser.email !== ADMIN_EMAIL) {
+          showMessage("Нет доступа к панели администратора.");
+          return;
         }
+
+        $("#adminModal").classList.add("open");
+        loadAdminOrders();
+        loadAdminChats();
       }
 
-      // АДМИН: СПИСОК ЧАТОВ В РЕАЛЬНОМ ВРЕМЕНИ
-      function listenAdminChats() {
-        if (!isAdmin()) return;
-        if (stopAdminChatList) stopAdminChatList();
+      function closeAdmin() {
+        $("#adminModal").classList.remove("open");
+        stopOrdersListener?.();
+        stopAdminChatsListener?.();
+        stopAdminMessagesListener?.();
 
-        const root = $("admin-chat-users");
-        root.textContent = "Загрузка обращений...";
+        stopOrdersListener = null;
+        stopAdminChatsListener = null;
+        stopAdminMessagesListener = null;
+      }
 
-        stopAdminChatList = onSnapshot(
-          collection(db, "chats"),
-          (snap) => {
-            if (!isAdmin()) return;
-            root.innerHTML = "";
-            if (snap.empty) {
-              root.textContent = "Пока нет обращений.";
+      $("#adminBtn").addEventListener("click", openAdmin);
+
+      document.querySelectorAll("[data-close-admin]").forEach((button) => {
+        button.addEventListener("click", closeAdmin);
+      });
+
+      document.querySelectorAll("[data-admin-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("[data-admin-tab]").forEach((item) => {
+            item.classList.toggle("active", item === button);
+          });
+
+          const showOrders = button.dataset.adminTab === "orders";
+
+          $("#adminOrders").classList.toggle("hidden", !showOrders);
+          $("#adminChats").classList.toggle("hidden", showOrders);
+        });
+      });
+
+      function loadAdminOrders() {
+        if (!currentUser || currentUser.email !== ADMIN_EMAIL) return;
+
+        stopOrdersListener?.();
+
+        const ordersQuery = query(
+          collection(db, "orders"),
+          orderBy("createdAt", "desc"),
+        );
+
+        stopOrdersListener = onSnapshot(
+          ordersQuery,
+          (snapshot) => {
+            const list = snapshot.docs.map((orderDoc) => ({
+              id: orderDoc.id,
+              ...orderDoc.data(),
+            }));
+
+            if (list.length === 0) {
+              $("#ordersList").innerHTML = `
+            <div class="cart-empty">Заказов пока нет.</div>
+          `;
               return;
             }
 
-            const chats = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            chats.sort(
-              (a, b) =>
-                (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0),
-            );
+            $("#ordersList").innerHTML = list
+              .map((order) => {
+                const date = order.createdAt?.toDate
+                  ? order.createdAt.toDate().toLocaleString("ru-RU")
+                  : "Дата не указана";
 
-            chats.forEach((data) => {
-              const b = document.createElement("button");
-              b.textContent =
-                (data.userName || data.userEmail || data.id) + " — открыть";
-              if (data.id === activeChatId) b.style.borderColor = "#2997ff";
-              b.onclick = () => openAdminChat(data.id, data);
-              root.appendChild(b);
-            });
+                const items = (order.items || [])
+                  .map((item) => `${escapeHTML(item.name)} × ${item.quantity}`)
+                  .join("<br>");
+
+                return `
+            <div class="order-entry">
+              <strong>Заказ № ${escapeHTML(order.id.slice(0, 8))}</strong>
+              <p>
+                Клиент: ${escapeHTML(order.customerName)}<br>
+                Телефон: ${escapeHTML(order.phone)}<br>
+                Email: ${escapeHTML(order.email)}<br>
+                Адрес: ${escapeHTML(order.address)}<br>
+                Дата: ${escapeHTML(date)}
+              </p>
+
+              <p>
+                <strong>Товары:</strong><br>
+                ${items}
+              </p>
+
+              <p>
+                <strong>Сумма: ${money(Number(order.total) || 0)}</strong>
+              </p>
+
+              <select data-order-status="${escapeHTML(order.id)}">
+                ${["Новый", "В обработке", "Отправлен", "Выполнен", "Отменён"]
+                  .map(
+                    (status) => `
+                  <option value="${status}" ${order.status === status ? "selected" : ""}>
+                    ${status}
+                  </option>
+                `,
+                  )
+                  .join("")}
+              </select>
+            </div>
+          `;
+              })
+              .join("");
           },
-          (e) => {
-            console.error(e);
-            root.textContent =
-              "Не удалось загрузить чаты. Проверь правила Firestore.";
+          (error) => {
+            console.error("Orders listener error:", error);
+            $("#ordersList").innerHTML = `
+          <div class="cart-empty">
+            Не удалось загрузить заказы.<br>
+            Проверь правила Firestore.
+          </div>
+        `;
           },
         );
       }
 
-      function openAdminChat(uid, data) {
-        if (!isAdmin()) return;
-        activeChatId = uid;
-        $("admin-chat-title").textContent =
-          data.userName || data.userEmail || uid;
+      $("#ordersList").addEventListener("change", async (event) => {
+        const select = event.target.closest("[data-order-status]");
+        if (!select) return;
 
-        if (stopAdminMessages) stopAdminMessages();
+        try {
+          await updateDoc(doc(db, "orders", select.dataset.orderStatus), {
+            status: select.value,
+          });
+        } catch (error) {
+          console.error(error);
+          showMessage("Не удалось изменить статус заказа.");
+        }
+      });
 
-        const q = query(
-          collection(db, "chats", uid, "messages"),
+      // ADMIN SUPPORT CHATS
+      function loadAdminChats() {
+        if (!currentUser || currentUser.email !== ADMIN_EMAIL) return;
+
+        stopAdminChatsListener?.();
+
+        const chatsQuery = query(
+          collection(db, "supportChats"),
+          orderBy("updatedAt", "desc"),
+        );
+
+        stopAdminChatsListener = onSnapshot(
+          chatsQuery,
+          (snapshot) => {
+            const chats = snapshot.docs.map((chatDoc) => ({
+              id: chatDoc.id,
+              ...chatDoc.data(),
+            }));
+
+            if (chats.length === 0) {
+              $("#adminChatUsers").innerHTML = `
+            <p style="color:var(--muted);font-size:12px">Пока нет чатов.</p>
+          `;
+              return;
+            }
+
+            $("#adminChatUsers").innerHTML = chats
+              .map(
+                (chat) => `
+          <button
+            class="${selectedAdminChat === chat.id ? "active" : ""}"
+            data-admin-chat="${escapeHTML(chat.id)}"
+          >
+            <strong>${escapeHTML(chat.displayName || chat.email || "Клиент")}</strong>
+            <br>
+            <span style="color:var(--muted)">
+              ${escapeHTML(chat.lastMessage || "Нет сообщений")}
+            </span>
+          </button>
+        `,
+              )
+              .join("");
+          },
+          (error) => {
+            console.error("Chats listener error:", error);
+            $("#adminChatUsers").innerHTML = `
+          <p style="color:var(--muted);font-size:12px">Не удалось загрузить чаты.</p>
+        `;
+          },
+        );
+      }
+
+      $("#adminChatUsers").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-admin-chat]");
+        if (!button) return;
+
+        selectedAdminChat = button.dataset.adminChat;
+
+        $("#adminChatTitle").textContent = "Чат с клиентом";
+        loadAdminChats();
+        listenAdminMessages(selectedAdminChat);
+      });
+
+      function listenAdminMessages(uid) {
+        stopAdminMessagesListener?.();
+
+        const messagesQuery = query(
+          collection(db, "supportChats", uid, "messages"),
           orderBy("createdAt", "asc"),
         );
 
-        stopAdminMessages = onSnapshot(
-          q,
-          (snap) => {
-            const root = $("admin-chat-messages");
-            root.innerHTML = "";
-            snap.forEach((d) => {
-              const message = d.data();
-              renderMessage(
-                root,
-                message,
-                message.senderId === currentUser.uid,
-              );
-            });
-            root.scrollTop = root.scrollHeight;
+        stopAdminMessagesListener = onSnapshot(
+          messagesQuery,
+          (snapshot) => {
+            renderMessages($("#adminChatMessages"), snapshot.docs, true);
           },
-          (e) => {
-            console.error(e);
-            $("admin-chat-messages").textContent = "Ошибка загрузки сообщений.";
+          (error) => {
+            console.error(error);
+            $("#adminChatMessages").innerHTML = `
+          <div class="cart-empty">Не удалось загрузить сообщения.</div>
+        `;
           },
         );
       }
 
-      $("admin-chat-form").onsubmit = async (e) => {
-        e.preventDefault();
-        if (!isAdmin() || !activeChatId) return;
-        const text = $("admin-chat-input").value.trim();
-        if (!text) return;
+      $("#adminChatForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-        const input = $("admin-chat-input");
+        if (!currentUser || currentUser.email !== ADMIN_EMAIL) return;
+        if (!selectedAdminChat) {
+          showMessage("Сначала выбери чат.");
+          return;
+        }
+
+        const input = $("#adminChatInput");
+        const message = input.value.trim();
+
+        if (!message) return;
+
         input.value = "";
 
         try {
-          await addDoc(collection(db, "chats", activeChatId, "messages"), {
-            text,
-            senderId: currentUser.uid,
-            senderRole: "admin",
-            senderName: "Администратор",
-            createdAt: serverTimestamp(),
-          });
+          await addDoc(
+            collection(db, "supportChats", selectedAdminChat, "messages"),
+            {
+              text: message,
+              fromAdmin: true,
+              createdAt: serverTimestamp(),
+            },
+          );
 
           await setDoc(
-            doc(db, "chats", activeChatId),
+            doc(db, "supportChats", selectedAdminChat),
             {
-              lastMessage: text,
+              lastMessage: message,
               updatedAt: serverTimestamp(),
             },
             { merge: true },
           );
-        } catch (err) {
-          console.error(err);
-          alert("Не удалось отправить ответ: " + err.message);
-          input.value = text;
+        } catch (error) {
+          console.error(error);
+          showMessage("Не удалось отправить сообщение.");
         }
-      };
+      });
 
-      function renderMessage(root, data, mine) {
-        const el = document.createElement("div");
-        el.className = "chat-message" + (mine ? " mine" : "");
-        const who = document.createElement("small");
-        who.textContent =
-          data.senderName ||
-          (data.senderRole === "admin" ? "Администратор" : "Покупатель");
-        const msg = document.createElement("div");
-        msg.textContent = data.text || "";
-        el.append(who, msg);
-        root.appendChild(el);
+      // CUSTOMER SUPPORT
+      function openSupport() {
+        $("#support-window").classList.add("open");
+
+        if (currentUser) {
+          listenUserMessages();
+        }
       }
 
-      $("admin-button").onclick = async () => {
-        if (!isAdmin()) return alert("Доступ запрещён.");
-        $("admin-modal").classList.add("open");
-        $("admin-orders").style.display = "block";
-        $("admin-chats").style.display = "none";
-        $("tab-orders").classList.add("active");
-        $("tab-chats").classList.remove("active");
-        await loadOrders();
-        listenAdminChats();
-      };
+      function closeSupport() {
+        $("#support-window").classList.remove("open");
+      }
 
-      $("admin-close").onclick = () => {
-        $("admin-modal").classList.remove("open");
-        if (stopAdminMessages) {
-          stopAdminMessages();
-          stopAdminMessages = null;
-        }
-        if (stopAdminChatList) {
-          stopAdminChatList();
-          stopAdminChatList = null;
-        }
-        activeChatId = null;
-      };
+      $("#support-launch").addEventListener("click", openSupport);
+      $("#supportClose").addEventListener("click", closeSupport);
 
-      $("tab-orders").onclick = () => {
-        $("admin-orders").style.display = "block";
-        $("admin-chats").style.display = "none";
-        $("tab-orders").classList.add("active");
-        $("tab-chats").classList.remove("active");
-        loadOrders();
-      };
-
-      $("tab-chats").onclick = () => {
-        $("admin-orders").style.display = "none";
-        $("admin-chats").style.display = "block";
-        $("tab-orders").classList.remove("active");
-        $("tab-chats").classList.add("active");
-        listenAdminChats();
-      };
-
-      // ЧАТ ПОКУПАТЕЛЯ
-      $("support-launch").onclick = () => {
-        $("support-window").classList.toggle("open");
-        if (currentUser) listenUserChat();
-      };
-
-      $("support-close").onclick = () =>
-        $("support-window").classList.remove("open");
-
-      async function listenUserChat() {
+      function listenUserMessages() {
         if (!currentUser) return;
-        if (stopUserMessages) stopUserMessages();
 
-        const uid = currentUser.uid;
-        const chatRef = doc(db, "chats", uid);
+        stopUserMessagesListener?.();
 
-        try {
-          await setDoc(
-            chatRef,
-            {
-              userId: uid,
-              userEmail: currentUser.email,
-              userName: currentUser.displayName || currentUser.email,
-              updatedAt: serverTimestamp(),
-            },
-            { merge: true },
-          );
+        const messagesQuery = query(
+          collection(db, "supportChats", currentUser.uid, "messages"),
+          orderBy("createdAt", "asc"),
+        );
 
-          const q = query(
-            collection(db, "chats", uid, "messages"),
-            orderBy("createdAt", "asc"),
-          );
-
-          stopUserMessages = onSnapshot(
-            q,
-            (snap) => {
-              if (!currentUser || currentUser.uid !== uid) return;
-              const root = $("support-messages");
-              root.innerHTML = "";
-              snap.forEach((d) => {
-                const message = d.data();
-                renderMessage(
-                  root,
-                  message,
-                  message.senderId === currentUser.uid,
-                );
-              });
-              root.scrollTop = root.scrollHeight;
-            },
-            (e) => {
-              console.error(e);
-              $("support-messages").textContent = "Не удалось загрузить чат.";
-            },
-          );
-        } catch (e) {
-          console.error(e);
-          $("support-messages").textContent = "Ошибка подключения к чату.";
-        }
+        stopUserMessagesListener = onSnapshot(
+          messagesQuery,
+          (snapshot) => {
+            renderMessages($("#support-messages"), snapshot.docs, false);
+          },
+          (error) => {
+            console.error(error);
+            $("#support-messages").innerHTML = `
+          <div class="cart-empty">Не удалось загрузить сообщения.</div>
+        `;
+          },
+        );
       }
 
-      $("support-form").onsubmit = async (e) => {
-        e.preventDefault();
-        if (!currentUser) return alert("Сначала войди через Google.");
+      function renderMessages(container, docs, adminView) {
+        if (!docs || docs.length === 0) {
+          container.innerHTML = `
+          <div class="cart-empty">Сообщений пока нет.</div>
+        `;
+          return;
+        }
 
-        const input = $("support-input");
-        const text = input.value.trim();
-        if (!text) return;
-        const uid = currentUser.uid;
-        const user = currentUser;
+        container.innerHTML = docs
+          .map((messageDoc) => {
+            const message = messageDoc.data();
+            const isMine = adminView
+              ? Boolean(message.fromAdmin)
+              : !message.fromAdmin;
+
+            const time = message.createdAt?.toDate
+              ? message.createdAt.toDate().toLocaleTimeString("ru-RU", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })
+              : "";
+
+            return `
+          <div class="chat-message ${isMine ? "mine" : ""}">
+            ${escapeHTML(message.text)}
+            <small>${message.fromAdmin ? "Поддержка" : "Клиент"} · ${escapeHTML(time)}</small>
+          </div>
+        `;
+          })
+          .join("");
+
+        container.scrollTop = container.scrollHeight;
+      }
+
+      $("#supportForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!currentUser) {
+          showMessage(
+            "Чтобы написать в поддержку, сначала войди через Google.",
+          );
+          await login();
+          return;
+        }
+
+        const input = $("#supportInput");
+        const message = input.value.trim();
+
+        if (!message) return;
+
         input.value = "";
 
         try {
           await setDoc(
-            doc(db, "chats", uid),
+            doc(db, "supportChats", currentUser.uid),
             {
-              userId: uid,
-              userEmail: user.email,
-              userName: user.displayName || user.email,
-              lastMessage: text,
+              uid: currentUser.uid,
+              email: currentUser.email,
+              displayName: currentUser.displayName || "Клиент",
+              lastMessage: message,
               updatedAt: serverTimestamp(),
             },
             { merge: true },
           );
 
-          await addDoc(collection(db, "chats", uid, "messages"), {
-            text,
-            senderId: uid,
-            senderRole: "user",
-            senderName: user.displayName || "Покупатель",
-            createdAt: serverTimestamp(),
-          });
-        } catch (err) {
-          console.error(err);
-          alert("Не удалось отправить сообщение: " + err.message);
-          input.value = text;
+          await addDoc(
+            collection(db, "supportChats", currentUser.uid, "messages"),
+            {
+              text: message,
+              fromAdmin: false,
+              createdAt: serverTimestamp(),
+            },
+          );
+        } catch (error) {
+          console.error(error);
+          showMessage("Не удалось отправить сообщение. Проверь Firestore.");
         }
-      };
+      });
 
-      // ЗАПУСК
-      restoreCart();
+      // THEME
+      const savedTheme = localStorage.getItem("aether_theme");
+
+      if (savedTheme === "light") {
+        document.body.classList.add("light-theme");
+        $("#themeBtn").textContent = "🌙";
+      }
+
+      $("#themeBtn").addEventListener("click", () => {
+        document.body.classList.toggle("light-theme");
+
+        const light = document.body.classList.contains("light-theme");
+
+        localStorage.setItem("aether_theme", light ? "light" : "dark");
+        $("#themeBtn").textContent = light ? "🌙" : "☀️";
+      });
+
+      // CLOSE MODALS WITH ESCAPE
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeCart();
+          closeProduct();
+          closeAdmin();
+          closeSupport();
+        }
+      });
+
+      // START APP
       renderProducts();
       renderCart();
     </script>
